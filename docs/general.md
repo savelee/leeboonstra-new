@@ -1,5 +1,12 @@
-# Project: savelee/leeboonstra-new
+# savelee/leeboonstra-new
 
-This repository contains the source code for a personal blog or website. Based on the file structure, it appears to be a static site built with the [Hexo](https://hexo.io/) framework.
+**savelee/leeboonstra-new** is a personal developer portfolio and technical blog built using the **Hexo** static site generator and hosted on **Firebase Hosting**.
 
-The project uses Markdown for content creation, and its technology stack likely includes Node.js for running Hexo and managing dependencies. The site is configured for deployment on Firebase, as indicated by the `firebase.json` file. The `.github/workflows` directory suggests automated CI/CD processes for deployment and maintenance.
+### Overview
+- **Repository**: `savelee/leeboonstra-new` (branch: `master`)
+- **Type**: Static site / Hexo blog
+- **Purpose**: Publishes technical articles, speaking engagements, documentation, and portfolio content.
+- **Technology Stack**:
+  - **Core**: Node.js, Hexo static site framework
+  - **Frontend & Assets**: SASS, Workbox (PWA / Service Worker)
+  - **Deployment & Automation**: Firebase Hosting, GitHub Actions CI/CD
