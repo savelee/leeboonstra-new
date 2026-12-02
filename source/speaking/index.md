@@ -31,6 +31,12 @@ I specialize in delivering high-impact, code-forward sessions tailored to engine
 2026
 ----
 
+* ### Dentsu Amsterdam
+
+  Nov 26 | **Dentsu, Amsterdam, NL** | [Read more](https://www.leeboonstra.dev/ai-development/responsible-ai/mlfairness/) | Machine Learning Fairness
+
+  At Dentsu Amsterdam, I spoke about Machine Learning Fairness and why generative AI models act as statistical mirrors rather than neutral truth machines. The session covered how algorithmic bias emerges in Large Language Models and outlined a four-pillar engineering approach—Model Selection, Grounded Prompt Architecture, Curated Data, and Human Gatekeeping—for building fair, brand-safe AI systems. Read more in [The Myth of the Neutral Default](https://www.leeboonstra.dev/ai-development/responsible-ai/mlfairness/).
+
 * ### 5-Day AI Agents: Intensive Vibe Coding Course With Google
 
   Jun 19 5PM (CEST) | **Online** [Website](https://www.kaggle.com/competitions/5-day-ai-agents-intensive-vibecoding-course-with-google) | Spec-Driven Production Grade Development in the Age of Vibe Coding
@@ -133,7 +139,7 @@ I specialize in delivering high-impact, code-forward sessions tailored to engine
 
 * ### Conversational Conference by Frank Watching
 
-  24 Sept | **Online`** | [Website](https://fw.nu/1ntv) | The Next Generation of Conversational 
+  24 Sept | **Online** | [Website](https://fw.nu/1ntv) | The Next Generation of Conversational
 
 * ### OmniChannelX 2020
 
