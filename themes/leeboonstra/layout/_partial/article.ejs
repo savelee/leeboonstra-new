@@ -192,21 +192,166 @@
           <%- partial('_partial/reader_toggle') %>
         </div>
         <h1><%= post.title %></h1>
+        <div class="article-body-content">
          <%- post.content %>
+        </div>
+
+        <style>
+          .article-body-content img {
+            cursor: zoom-in;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+            transition: opacity 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+          }
+          .article-body-content img:hover {
+            opacity: 0.96;
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+          }
+          .article-body-content table tr:has(.non-google-divider),
+          .article-body-content table tr:has(.non-google-divider) td {
+            background-color: #e8f0fe !important;
+            color: #174ea6 !important;
+            font-weight: 600;
+            font-size: 0.84em;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            padding: 7px 10px !important;
+            border-top: 2px solid #1a73e8 !important;
+            border-bottom: 1px solid #c6dafc !important;
+          }
+          .img-lightbox-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: rgba(15, 23, 42, 0.92);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            box-sizing: border-box;
+          }
+          .img-lightbox-overlay.is-open {
+            display: flex;
+          }
+          .img-lightbox-overlay img {
+            max-width: 92vw !important;
+            max-height: 82vh !important;
+            width: auto !important;
+            height: auto !important;
+            object-fit: contain !important;
+            border-radius: 6px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+            background: #ffffff;
+          }
+          .img-lightbox-caption {
+            margin-top: 12px;
+            color: #e2e8f0;
+            font-size: 0.92rem;
+            text-align: center;
+            max-width: 80vw;
+            line-height: 1.4;
+          }
+          .img-lightbox-btn {
+            position: fixed;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+            width: 44px;
+            height: 44px;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s ease;
+          }
+          .img-lightbox-btn:hover {
+            background: rgba(255, 255, 255, 0.28);
+          }
+          .img-lightbox-close { top: 20px; right: 24px; }
+          .img-lightbox-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+          .img-lightbox-next { right: 20px; top: 50%; transform: translateY(-50%); }
+        </style>
+        <div id="img-lightbox" class="img-lightbox-overlay" role="dialog" aria-modal="true" aria-label="Enlarged image preview">
+          <button type="button" class="img-lightbox-btn img-lightbox-close" aria-label="Close">&times;</button>
+          <button type="button" class="img-lightbox-btn img-lightbox-prev" aria-label="Previous image">&#8249;</button>
+          <img id="img-lightbox-img" src="" alt="">
+          <div id="img-lightbox-caption" class="img-lightbox-caption"></div>
+          <button type="button" class="img-lightbox-btn img-lightbox-next" aria-label="Next image">&#8250;</button>
+        </div>
+        <script>
+          (function() {
+            const container = document.querySelector('.article-body-content');
+            const overlay = document.getElementById('img-lightbox');
+            const lbImg = document.getElementById('img-lightbox-img');
+            const lbCaption = document.getElementById('img-lightbox-caption');
+            if (!container || !overlay || !lbImg) return;
+
+            const images = Array.from(container.querySelectorAll('img'));
+            let currentIdx = -1;
+
+            function showAt(idx) {
+              if (!images.length) return;
+              currentIdx = (idx + images.length) % images.length;
+              const target = images[currentIdx];
+              lbImg.src = target.currentSrc || target.src;
+              lbImg.alt = target.alt || '';
+              lbCaption.textContent = target.alt || '';
+              overlay.classList.add('is-open');
+              document.body.style.overflow = 'hidden';
+            }
+
+            function closeLb() {
+              overlay.classList.remove('is-open');
+              lbImg.src = '';
+              document.body.style.overflow = '';
+            }
+
+            images.forEach(function(img, idx) {
+              img.addEventListener('click', function(e) {
+                e.preventDefault();
+                showAt(idx);
+              });
+            });
+
+            overlay.querySelector('.img-lightbox-close').addEventListener('click', closeLb);
+            overlay.querySelector('.img-lightbox-prev').addEventListener('click', function(e) {
+              e.stopPropagation();
+              showAt(currentIdx - 1);
+            });
+            overlay.querySelector('.img-lightbox-next').addEventListener('click', function(e) {
+              e.stopPropagation();
+              showAt(currentIdx + 1);
+            });
+            overlay.addEventListener('click', function(e) {
+              if (e.target === overlay) closeLb();
+            });
+            document.addEventListener('keydown', function(e) {
+              if (!overlay.classList.contains('is-open')) return;
+              if (e.key === 'Escape') closeLb();
+              else if (e.key === 'ArrowLeft') showAt(currentIdx - 1);
+              else if (e.key === 'ArrowRight') showAt(currentIdx + 1);
+            });
+          })();
+        </script>
 
          <!-- Author Bio Card (SEO Conversion for high-traffic technical articles) -->
          <div class="author-bio-card card mt-5 p-3 border" style="background-color: #f8f9fa; border-radius: 10px; box-shadow: none;">
             <div class="row align-items-center">
               <div class="col-xs-12 col-md-2 text-center mb-3 mb-md-0">
                 <picture>
-                  <source srcset="/images/small_profile.webp" type="image/webp">
-                  <img src="/images/small_profile.jpg" class="rounded-circle img-fluid border mx-auto d-block" style="max-width: 50px; height: 50px; object-fit: cover;" alt="Lee Boonstra">
+                  <img src="/images/lee-new-profile-square.png" class="rounded-circle img-fluid border mx-auto d-block" style="max-width: 50px; height: 50px; object-fit: cover; object-position: center center;" alt="Lee Boonstra">
                 </picture>
               </div>
               <div class="col-xs-12 col-md-10 text-center text-md-left">
                 <h4 class="mb-2" style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.05em; text-transform: uppercase; color: #0f172a;">About the Author</h4>
                 <p class="mb-3" style="font-size: 0.95rem; line-height: 1.6; color: #475569;">
-                  <strong>Lee Boonstra</strong> is a Staff AI Software Engineer & Advocate in the Google Cloud Office of the CTO (Applied Innovation Factory). They specialize in secure multi-agent systems, frontier LLMs, and voice technology. Lee is the author of reference books for O'Reilly and Apress, and the viral Kaggle/Google Prompt Engineering whitepaper.
+                  <strong>Lee Boonstra</strong> is a Staff AI Software Engineer & Advocate in the Google Cloud Office of the CTO (Applied Innovation Factory). They specialize in secure multi-agent systems, frontier LLMs, prompt engineering, voice technology, and physical AI. Lee is the author of reference books for O'Reilly and Apress, and the viral Kaggle/Google Prompt Engineering whitepaper.
                 </p>
                 <div class="author-links">
                   <a href="/about/" class="btn-custom-action mr-2">📄 Read Bio & Resume</a>

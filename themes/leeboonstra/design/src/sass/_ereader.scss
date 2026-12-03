@@ -21,15 +21,16 @@
     display: inline-flex;
     align-items: center;
     justify-content: flex-end; /* Right-align date & toggle button with the right boundary of the container */
-    gap: 1.25rem;
-    margin-bottom: 1.25rem;
-    font-size: 0.9rem;
+    gap: 0.9rem;
+    margin-bottom: 1.1rem;
+    font-size: 0.8rem;
     color: #64748b;
     width: 100%;
     
     .date, .article-date {
         margin: 0 !important;
         display: inline-block;
+        font-size: 0.8rem !important;
     }
 }
 
@@ -41,11 +42,11 @@
 .reader-toggle-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.35rem 0.8rem; /* Marginally broad for solid button padding */
-    border-radius: 6px;
+    gap: 0.3rem;
+    padding: 0.25rem 0.65rem; /* Compact button padding */
+    border-radius: 5px;
     font-family: 'Bebas Neue', 'Arial Black', Arial, sans-serif !important;
-    font-size: 1.05rem !important; /* Condensed block font looks best scaled */
+    font-size: 0.9rem !important; /* Condensed block font looks best scaled */
     font-weight: 400; /* Bebas Neue standard weight is robust by default */
     letter-spacing: 0.06em !important;
     text-transform: uppercase !important;
@@ -57,7 +58,7 @@
     cursor: pointer;
     
     .reader-toggle-icon {
-        font-size: 0.95rem;
+        font-size: 0.82rem;
         display: inline-block;
     }
     

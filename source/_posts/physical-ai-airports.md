@@ -15,7 +15,7 @@ categories:
   - Physical AI
   - Robotics
 featured: robotics_blender_isometric
-date: 2026-12-12 12:00:00
+date: 2027-01-09 12:00:00
 ---
 
 Every time you drop a suitcase at an airport check-in counter, it disappears behind a rubber curtain into a hidden factory: kilometers of conveyor belts, X-ray screening tunnels, high-speed diverters, and tilt-tray sorters. Large airports call this the **Baggage Handling System (BHS)**.
