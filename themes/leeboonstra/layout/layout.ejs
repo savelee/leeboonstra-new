@@ -1,4 +1,4 @@
-<%- partial('_partial/head'), {}, {cache: true} %>
+<% if ((typeof standalone !== 'undefined' && standalone) || (page && page.standalone)) { %><%- body %><% } else { %><%- partial('_partial/head'), {}, {cache: true} %>
 
   <main class="container main article-cards">    
     <div class="row">
@@ -14,4 +14,4 @@
   <!-- Clearfix to prevent footer from floating next to content when there are fewer posts -->
   <div class="clearfix"></div>
 
-<%- partial('_partial/footer') %>
+<%- partial('_partial/footer') %><% } %>

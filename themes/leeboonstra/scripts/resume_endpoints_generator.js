@@ -216,13 +216,13 @@ hexo.extend.generator.register('resume_api_endpoints', function(locals) {
 
   routes.push({
     path: 'about/print/index.html',
-    layout: 'print_resume_layout', // Custom visual template layout
+    layout: ['print_resume_layout'], // Custom standalone visual A4 template layout
     data: {
       title: 'Resume | ' + resume.basics.name + ' - Staff AI Software Engineer',
       subtitle: resume.basics.label,
       description: 'Clean visual A4 sheet preview for ' + resume.basics.name,
       content: compiledBioHtml,
-      layout: 'about'
+      standalone: true
     }
   });
 

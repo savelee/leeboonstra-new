@@ -48,6 +48,8 @@
   blockquote,
   .resume-main-title,
   .linkedin-connect-prompt,
+  .screen-bio-content,
+  .resume-skills,
   body footer,
   body .footer,
   body footer.footer,
@@ -111,34 +113,17 @@
       display: none !important;
   }
 
-  /* Custom dynamic print header block with A4 margin balance */
+  /* Custom dynamic print header block: Single-column linear ATS-safe layout */
   .print-only-header {
       display: block !important;
-      margin-top: 0.5rem !important;
-      margin-bottom: 2rem !important;
+      margin-top: 0.25rem !important;
+      margin-bottom: 1.25rem !important;
       border-bottom: 2px solid #0f172a !important;
-      padding-bottom: 0.8rem !important;
-  }
-
-  .print-header-row {
-      display: flex !important;
-      justify-content: space-between !important;
-      align-items: flex-end !important;
-  }
-
-  .print-header-left {
-      flex: 1 !important;
-  }
-
-  .print-header-right {
-      text-align: right !important;
-      font-size: 7.5pt !important; /* Smaller size for contact parameters block */
-      line-height: 1.4 !important;
-      color: #475569 !important;
+      padding-bottom: 0.75rem !important;
   }
 
   .print-name {
-      font-size: 24pt !important;
+      font-size: 22pt !important;
       font-weight: 800 !important;
       color: #0f172a !important;
       margin: 0 0 0.15rem 0 !important;
@@ -147,25 +132,82 @@
   }
 
   .print-title {
-      font-size: 11pt !important;
+      font-size: 10.5pt !important;
       font-weight: 700 !important;
       color: #d93025 !important; /* Authentic Google brand Red */
       margin: 0 0 0.25rem 0 !important;
-      text-transform: uppercase !important;
-      letter-spacing: 0.05em !important;
+      letter-spacing: 0.02em !important;
   }
 
   .print-pronouns {
       font-size: 8.5pt !important;
-      color: #64748b !important;
+      color: #475569 !important;
+      margin: 0 0 0.3rem 0 !important;
+  }
+
+  .print-contact-line {
+      font-size: 8.5pt !important;
+      color: #0f172a !important;
+      line-height: 1.4 !important;
+  }
+
+  .print-contact-line a {
+      color: #0f172a !important;
+      text-decoration: underline !important;
+  }
+
+  /* Print-only Executive Summary and Single-Column ATS Skills at top of Page 1 */
+  .print-only-summary,
+  .print-only-skills {
+      display: block !important;
+      margin: 0 0 1.25rem 0 !important;
+  }
+
+  .print-only-summary h2,
+  .print-only-skills h2 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important;
+      color: #0f172a !important;
+      font-size: 12pt !important;
+      font-weight: 700 !important;
+      margin-top: 0.8rem !important;
+      margin-bottom: 0.6rem !important;
+      padding-bottom: 0.3rem !important;
+      border-bottom: 1.5pt solid #cbd5e1 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.05em !important;
+      position: relative !important;
+      page-break-after: avoid !important;
+      break-after: avoid !important;
+  }
+
+  .print-only-summary h2::before,
+  .print-only-skills h2::before {
+      content: '' !important;
+      position: absolute !important;
+      left: 0 !important;
+      bottom: -1.5pt !important;
+      width: 40pt !important;
+      height: 2pt !important;
+      background-color: #d93025 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+  }
+
+  .print-only-summary p {
+      color: #334155 !important;
+      font-size: 9.5pt !important;
+      line-height: 1.45 !important;
       margin: 0 !important;
   }
 
-  .print-header-right .contact-item {
-      margin-bottom: 0.1rem !important;
+  .print-only-skills .ats-skill-line {
+      color: #334155 !important;
+      font-size: 9pt !important;
+      line-height: 1.4 !important;
+      margin: 0 0 0.3rem 0 !important;
   }
 
-  .print-header-right .contact-item strong {
+  .print-only-skills .ats-skill-line strong {
       color: #0f172a !important;
   }
 
@@ -369,21 +411,19 @@
       print-color-adjust: exact !important;
   }
 
-  /* Languages print alignment */
+  /* Languages print alignment: single-column linear flow for ATS parsing */
   .resume-languages .languages-chip {
-      display: flex !important;
-      flex-direction: row !important;
-      gap: 1rem !important;
+      display: block !important;
       margin-top: 0.4rem !important;
   }
 
   .resume-languages .language-item {
-      flex: 1 !important;
+      display: block !important;
       background: transparent !important;
       border: none !important;
       box-shadow: none !important;
       padding: 0 !important;
-      margin: 0 !important;
+      margin: 0 0 0.25rem 0 !important;
       border-radius: 0 !important;
       text-align: left !important;
       page-break-inside: avoid !important;
@@ -394,15 +434,17 @@
       font-size: 9.5pt !important;
       font-weight: 700 !important;
       color: #0f172a !important;
-      margin-bottom: 0.1rem !important;
+      margin-right: 0.4rem !important;
+  }
+
+  .resume-languages .language-name::after {
+      content: ':' !important;
   }
 
   .resume-languages .language-level {
-      font-size: 7.5pt !important;
-      font-weight: 600 !important;
-      color: #475569 !important;
-      text-transform: uppercase !important;
-      letter-spacing: 0.05em !important;
+      font-size: 9pt !important;
+      font-weight: 500 !important;
+      color: #334155 !important;
   }
 
   /* Disable browser inline URL printouts for perfect typography */

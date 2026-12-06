@@ -15,33 +15,59 @@
 -->
 
 <div class="container about<% if (page.layout === 'about' || page.layout === 'bio') { %> Biography<% } %>">
-    <!-- Print-Only Resume Header -->
+    <!-- Print-Only Resume Header (ATS-Safe Single-Column Linear Layout) -->
     <% if (page.layout === 'about' || page.layout === 'bio') { %>
+    <style>
+      .print-only-header,
+      .print-only-summary,
+      .print-only-skills,
+      .skill-sep { display: none; }
+    </style>
     <div class="print-only-header">
-      <div class="print-header-row">
-        <div class="print-header-left">
-          <div class="print-name"><%= site.data.resume.basics.name %></div>
-          <div class="print-title"><%= site.data.resume.basics.label %></div>
-          <div class="print-pronouns">
-            Pronouns: <%= site.data.resume.basics.pronouns %> &nbsp;|&nbsp; Born: 16 June 1983, Apeldoorn, Netherlands
-            <br>
-            Current Location: <%= site.data.resume.basics.location.city %>, <%= site.data.resume.basics.location.country %>
-          </div>
-        </div>
-        <div class="print-header-right text-right">
-          <div class="contact-item"><strong>Web:</strong> <%= site.data.resume.basics.url.replace(/^https?:\/\/(www\.)?/, '') %></div>
-          <% var linkedIn = site.data.resume.basics.profiles.find(function(p) { return p.network === 'LinkedIn'; }); %>
-          <% var github = site.data.resume.basics.profiles.find(function(p) { return p.network === 'GitHub'; }); %>
-          <% if (linkedIn) { %>
-            <div class="contact-item"><strong>LinkedIn:</strong> <%= linkedIn.url.replace(/^https?:\/\/(www\.)?/, '') %></div>
-          <% } %>
-          <% if (github) { %>
-            <div class="contact-item"><strong>GitHub:</strong> <%= github.url.replace(/^https?:\/\/(www\.)?/, '') %></div>
-          <% } %>
-          <div class="contact-item"><strong>Email:</strong> <%= site.data.resume.basics.email.replace('@', '[at]') %></div>
-        </div>
+      <div class="print-name"><%= site.data.resume.basics.name %></div>
+      <div class="print-title"><%= site.data.resume.basics.label %></div>
+      <div class="print-pronouns">
+        <%= site.data.resume.basics.location.city %>, <%= site.data.resume.basics.location.country %> &nbsp;|&nbsp; Pronouns: <%= site.data.resume.basics.pronouns %>
+      </div>
+      <% var linkedIn = site.data.resume.basics.profiles.find(function(p) { return p.network === 'LinkedIn'; }); %>
+      <% var github = site.data.resume.basics.profiles.find(function(p) { return p.network === 'GitHub'; }); %>
+      <% var emailParts = site.data.resume.basics.email.replace('[at]', '@').split('@'); %>
+      <div class="print-contact-line">
+        <a class="ats-email-link" data-u="<%= emailParts[0] %>" data-d="<%= emailParts[1] %>" href="#contact"><%= site.data.resume.basics.email %></a>
+        &nbsp;|&nbsp;
+        <a href="<%= site.data.resume.basics.url %>"><%= site.data.resume.basics.url %></a>
+        <% if (linkedIn) { %>
+          &nbsp;|&nbsp;
+          <a href="<%= linkedIn.url %>"><%= linkedIn.url %></a>
+        <% } %>
+        <% if (github) { %>
+          &nbsp;|&nbsp;
+          <a href="<%= github.url %>"><%= github.url %></a>
+        <% } %>
       </div>
     </div>
+    <script>
+      (function() {
+        function hydrateAtsEmail() {
+          var links = document.querySelectorAll('.ats-email-link');
+          for (var i = 0; i < links.length; i++) {
+            var u = links[i].getAttribute('data-u');
+            var d = links[i].getAttribute('data-d');
+            if (u && d) {
+              var addr = u + '@' + d;
+              links[i].textContent = addr;
+              links[i].setAttribute('href', 'mailto:' + addr);
+            }
+          }
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', hydrateAtsEmail);
+        } else {
+          hydrateAtsEmail();
+        }
+        window.addEventListener('beforeprint', hydrateAtsEmail);
+      })();
+    </script>
     <% } %>
 
     <div class="row justify-content-md-center">
@@ -50,13 +76,29 @@
         <div class="article-meta-utility">
           <%- partial('_partial/reader_toggle') %>
         </div>
-        <h1><%-page.title %></h1>
+        <div class="screen-bio-content">
+          <h1><%-page.title %></h1>
   
-        <% if (page.subtitle) { %>
-        <h2 class="about-subtitle" style="font-size: 1.15rem; font-weight: 500; color: #475569; margin-bottom: 1.25rem; text-transform: none; font-family: 'Source Serif Pro', Georgia, serif;"><%- page.subtitle %></h2>
-        <% } %>
+          <% if (page.subtitle) { %>
+          <h2 class="about-subtitle" style="font-size: 1.15rem; font-weight: 500; color: #475569; margin-bottom: 1.25rem; text-transform: none; font-family: 'Source Serif Pro', Georgia, serif;"><%- page.subtitle %></h2>
+          <% } %>
 
-        <%- page.content %>
+          <%- page.content %>
+        </div>
+
+        <% if (page.layout === 'about' || page.layout === 'bio') { %>
+        <div class="print-only-summary">
+          <h2>Executive Summary</h2>
+          <p><%= site.data.resume.basics.summary %></p>
+        </div>
+
+        <div class="print-only-skills">
+          <h2>Technical Skills</h2>
+          <% site.data.resume.skills.forEach(function(skillGroup) { %>
+            <p class="ats-skill-line"><strong><%= skillGroup.name %>:</strong> <%= skillGroup.keywords.join(', ') %></p>
+          <% }) %>
+        </div>
+        <% } %>
 
         <% if (page.layout === 'about' || page.layout === 'bio') { %>
         <%
@@ -152,11 +194,18 @@
                 </div>
               <% } %>
 
-              <!-- Dynamic Helper formatting dates to standard screen display templates -->
+              <!-- Dynamic Helper formatting dates to standard MMM YYYY ATS format -->
               <% 
-                function formatYear(dateStr) {
-                  if (!dateStr) return 'present';
-                  return dateStr.split('-')[0];
+                var MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                function formatMonthYear(dateStr) {
+                  if (!dateStr) return 'Present';
+                  var parts = dateStr.split('-');
+                  var year = parts[0];
+                  var monthIdx = parts.length > 1 ? parseInt(parts[1], 10) - 1 : -1;
+                  if (monthIdx >= 0 && monthIdx < 12) {
+                    return MONTH_NAMES[monthIdx] + ' ' + year;
+                  }
+                  return year;
                 }
               %>
 
@@ -168,7 +217,7 @@
                     <% site.data.resume.work.forEach(function(job) { %>
                       <div class="col-md-6 mb-4">
                           <div class="experience-chip">
-                              <span class="chip-date"><%= job.name %>, <%= formatYear(job.startDate) %> – <%= formatYear(job.endDate) %></span>
+                              <span class="chip-date"><%= job.name %> · <%= formatMonthYear(job.startDate) %> – <%= formatMonthYear(job.endDate) %></span>
                               <h3 class="chip-title"><%= job.position %></h3>
                               <ul class="chip-list">
                                   <% job.highlights.forEach(function(bullet) { %>
@@ -246,7 +295,7 @@
                   <h2 class="text-xl font-semibold mb-4">Education & Citizenship</h2>
                   <% site.data.resume.education.forEach(function(edu) { %>
                     <div class="education-chip">
-                        <span class="chip-date"><%= edu.startDate.split('-')[0] %>-<%= edu.endDate.split('-')[0] %></span>
+                        <span class="chip-date"><%= formatMonthYear(edu.startDate) %> – <%= formatMonthYear(edu.endDate) %></span>
                         <h3 class="chip-title"><%= edu.institution %></h3>
                         <p class="chip-text"><%= edu.studyType %> in <%= edu.area %></p>
                     </div>
@@ -271,8 +320,8 @@
                           <div class="skill-chip">
                               <h3 class="chip-title"><%= skillGroup.name %></h3>
                               <div class="skill-tags">
-                                <% skillGroup.keywords.forEach(function(kw) { %>
-                                  <span class="skill-tag"><%= kw %></span>
+                                <% skillGroup.keywords.forEach(function(kw, idx) { %>
+                                  <span class="skill-tag"><%= kw %></span><% if (idx < skillGroup.keywords.length - 1) { %><span class="skill-sep">, </span><% } %>
                                 <% }) %>
                               </div>
                           </div>

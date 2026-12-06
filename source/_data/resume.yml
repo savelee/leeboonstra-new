@@ -114,7 +114,7 @@ publications:
   - name: "Spec-Driven Development Whitepaper"
     publisher: "Google Cloud / Global Developer Publications"
     releaseDate: "2026-06-01"
-    url: "/images/leeboonstra-specdriven-development.pdf"
+    url: "https://www.leeboonstra.dev/images/leeboonstra-specdriven-development.pdf"
     summary: "Author of the foundational Spec-Driven Development whitepaper, establishing formal specification-driven agentic software engineering workflows, test-driven gates, and deterministic LLM guardrails for over 300,000 developers worldwide in 1H 2026."
     type: "whitepaper"
   - name: "Prompt Engineering Whitepaper (Google/Kaggle)"
@@ -184,7 +184,7 @@ skills:
     level: "Master"
     keywords:
       - "Frontier LLMs (Gemini, Claude, GPT)"
-      - "Open Source LLMs (Gemma, Llama, Gwen, Mistral, Phi)"
+      - "Open Source LLMs (Gemma, Llama, Qwen, Mistral, Phi)"
       - "JAX"
       - "Model Tuning & Alignment (DPO, RLHF)"
       - "Prompt Engineering & DSPy"
