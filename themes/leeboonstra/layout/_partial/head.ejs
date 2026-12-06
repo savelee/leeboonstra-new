@@ -332,22 +332,29 @@
         ]
       };
     }
-  %>
-  <!-- Dynamic Unified Article Metadata and Speakable Block -->
-  <script type="application/ld+json">
-    {
+    var tagNames = page.tags ? page.tags.map(t => t.name) : [];
+    var cleanDescription = (page.description || page.excerpt || '')
+      .replace(/<\/?[^>]+(>|$)/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .substring(0, 250);
+    var cleanArticleBody = (page.content || '')
+      .replace(/<\/?[^>]+(>|$)/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    var articleLdJson = {
       "@context": "https://schema.org",
-      "@type": "<%= schemaType %>",
+      "@type": schemaType,
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "<%= page.permalink %>"
+        "@id": page.permalink
       },
-      "headline": "<%= page.title.replace(/"/g, '\\"') %>",
-      "description": "<%= (page.description || page.excerpt || '').replace(/<\/?[^>]+(>|$)/g, "").replace(/\s+/g, " ").replace(/"/g, '\\"').substring(0, 250) %>...",
-      "image": "<%- ogImage %>",
-      "datePublished": "<%= page.date.toISOString() %>",
-      "dateCreated": "<%= page.date.toISOString() %>",
-      "dateModified": "<%= (page.updated || page.date).toISOString() %>",
+      "headline": page.title || '',
+      "description": cleanDescription + "...",
+      "image": ogImage,
+      "datePublished": page.date.toISOString(),
+      "dateCreated": page.date.toISOString(),
+      "dateModified": (page.updated || page.date).toISOString(),
       "author": {
         "@type": "Person",
         "name": "Lee Boonstra",
@@ -358,18 +365,20 @@
         "name": "Lee Boonstra",
         "@id": "https://www.leeboonstra.dev/#person"
       },
-      "keywords": "<%= page.tags.map(t => t.name).join(', ') %>",
+      "keywords": tagNames.join(', '),
       "genre": "technology",
-      "about": [
-        <%- page.tags.map(t => `{"@type": "Thing", "name": "${t.name.replace(/"/g, '\\"')}"}`).join(',\n        ') %>
-      ],
-      "articleBody": "<%= page.content.replace(/<\/?[^>]+(>|$)/g, "").replace(/\s+/g, " ").replace(/"/g, '\\"').trim() %>",
-      <% if (isTech) { %>
-      "dependencies": "<%= dependencies.replace(/"/g, '\\"') %>",
-      "proficiencyLevel": "<%= proficiencyLevel.replace(/"/g, '\\"') %>",
-      <% } %>
-      "speakable": <%- JSON.stringify(speakableSpec, null, 2) %>
+      "about": tagNames.map(name => ({ "@type": "Thing", "name": name })),
+      "articleBody": cleanArticleBody
+    };
+    if (isTech) {
+      articleLdJson.dependencies = dependencies;
+      articleLdJson.proficiencyLevel = proficiencyLevel;
     }
+    articleLdJson.speakable = speakableSpec;
+  %>
+  <!-- Dynamic Unified Article Metadata and Speakable Block -->
+  <script type="application/ld+json">
+<%- JSON.stringify(articleLdJson, null, 2).replace(/<\//g, '<\\/') %>
   </script>
   <% } %>
 

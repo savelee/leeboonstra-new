@@ -38,7 +38,7 @@ With this book, you’ll learn how to build a complete HTML5-based multi-device 
           "isbn": "9781449366520",
           "bookEdition": "Paperback",
           "bookFormat": "http://schema.org/Paperback",
-          "inLanguage": "en",
+          "inLanguage": "en"
         }
       ]
    }
