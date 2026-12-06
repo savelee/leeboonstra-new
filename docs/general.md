@@ -1,9 +1,8 @@
 # savelee/leeboonstra-new
 
-A personal portfolio and technical blog repository built with the Hexo static site generator, showcasing articles, speaking engagements, and projects focused on conversational AI, machine learning, and cloud technologies.
+**savelee/leeboonstra-new** is the source repository for Lee Boonstra's personal website and technical blog, maintained on the `master` branch.
 
-### Technology Stack
-- **Framework:** Hexo (Node.js static site generator)
-- **Hosting & Deployment:** Firebase Hosting
-- **Frontend & Assets:** Sass/SCSS, JavaScript, Workbox (PWA support)
-- **CI/CD & Documentation:** GitHub Actions, MkDocs
+### Project Overview
+- **Type:** Static website and blog built with the **Hexo** framework.
+- **Purpose:** Publishes technical articles, presentations, demos, and professional portfolios focused on Conversational AI, Cloud, and Web technologies.
+- **Tech Stack:** Hexo (Node.js), SASS, JavaScript, Workbox (Service Worker / PWA support), and Firebase Hosting deployed via GitHub Actions.
