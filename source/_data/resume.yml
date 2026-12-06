@@ -74,14 +74,32 @@ work:
     highlights:
       - "Engineered secure cloud migration roadmaps, distributed computing models, and integration architectures for Tier-1 multinational banking clients including ING and Rabobank."
 
-  - name: "Sencha Inc., Valtech (eFocus) & Accenture"
-    position: "Earlier Engineering, Architecture & Leadership Roles (EMEA)"
-    url: "https://www.leeboonstra.dev/about/"
-    startDate: "2007-01-01"
-    endDate: "2016-12-31"
-    summary: "10 years of progressive enterprise software engineering, systems architecture consulting, technical training, and engineering pod management across EMEA."
+  - name: "Sencha Inc."
+    position: "Sales Engineer & Architecture Specialist (EMEA)"
+    url: "https://www.sencha.com"
+    startDate: "2014-01-01"
+    endDate: "2016-01-01"
+    summary: "Designed client-side application platforms and object-oriented front-end architectures for key institutional partners in Europe."
     highlights:
-      - "Directed systems architecture consulting, developer certification, and a 5-engineer delivery pod for enterprise platforms including BMW, CERN, Thales, NASDAQ, Philips, Heineken, KLM/Air France, and KPN."
+      - "Directed architecture consulting and customer-facing engineering alignments for strategic installations including BMW, CERN, and Thales."
+
+  - name: "Sencha Inc."
+    position: "Lead Technical Trainer (EMEA)"
+    url: "https://www.sencha.com"
+    startDate: "2012-01-01"
+    endDate: "2014-01-01"
+    summary: "Governed advanced technical training and developer certification architectures, establishing corporate front-end modeling standards."
+    highlights:
+      - "Educated and certified engineering organizations at Fortune 500 platforms including NASDAQ, McAfee, Nielsen, and EMC."
+
+  - name: "eFocus (Valtech)"
+    position: "Lead Front-end Developer & SWE Pod Manager"
+    url: "https://www.valtech.com"
+    startDate: "2009-01-01"
+    endDate: "2012-01-01"
+    summary: "Held engineering leadership responsibilities, directing frontend software execution and managing multi-disciplinary development teams."
+    highlights:
+      - "Provided direct technical management and mentorship for a software engineering pod of 5 developers, scaling front-end integrations for market leaders including Heineken and Philips."
 
 publications:
   - name: "Spec-Driven Development Whitepaper"
@@ -198,6 +216,8 @@ skills:
       - "SASS"
       - "CSS3"
       - "React"
+      - "Angular"
+      - "Ext JS"
   - name: "Data & Cloud Infrastructure"
     level: "Master"
     keywords:
