@@ -1,6 +1,6 @@
 ---
 title: Lee Boonstra — Staff AI Software Engineer (Amsterdam / Remote)
-subtitle: Staff AI Software Engineer (Google Cloud OCTO) · Amsterdam / Remote · Gemini, Physical AI, Agentic Systems, Conversational AI · leeboonstra.dev
+subtitle: Staff AI Software Engineer & Prompt Engineer (Google Cloud OCTO) · Amsterdam / Remote · Gemini, Physical AI, Agentic Systems, Conversational AI · leeboonstra.dev
 description: Lee Boonstra is a Staff AI Software Engineer & Tech Lead based in the Amsterdam area (working remote) at Google's Office of the CTO, architecting Physical AI simulation, deterministic Spanner GraphRAG, and production multi-agent systems.
 nocomments: true
 layout: about

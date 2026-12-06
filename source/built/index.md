@@ -1,6 +1,6 @@
 ---
 title: Built — Shipped AI Systems, Patents, Books & Keynotes
-subtitle: Staff AI Software Engineer (Google Cloud OCTO) · Amsterdam / Remote · Gemini, Physical AI, Agentic Systems, Conversational AI · leeboonstra.dev
+subtitle: Staff AI Software Engineer & Prompt Engineer (Google Cloud OCTO) · Amsterdam / Remote · Gemini, Physical AI, Agentic Systems, Conversational AI · leeboonstra.dev
 description: Selected AI systems, patents, O'Reilly and Apress books, viral Google/Kaggle whitepapers, and international conference keynotes built by Lee Boonstra, Staff AI Software Engineer (Google Cloud OCTO) based in Amsterdam / Remote.
 nocomments: true
 layout: built
