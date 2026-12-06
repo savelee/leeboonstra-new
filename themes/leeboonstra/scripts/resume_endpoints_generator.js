@@ -231,8 +231,8 @@ hexo.extend.generator.register('resume_api_endpoints', function(locals) {
     path: 'about/print-executive/index.html',
     layout: ['print_resume_layout'], // Track B: Non-Big-Tech Executive (Director / Head of AI / VP)
     data: {
-      title: 'Executive Resume | ' + resume.basics.name + ' - AI Engineering Leader & Technical Director',
-      subtitle: 'AI Engineering Leader & Technical Director (Google Cloud OCTO) · Amsterdam / Remote',
+      title: 'Executive Resume | ' + resume.basics.name + ' - AI Engineering Leader (Google Cloud OCTO)',
+      subtitle: 'AI Engineering Leader · Staff AI Software Engineer & Tech Lead (Google Cloud OCTO) · Amsterdam / Remote',
       description: 'ATS-safe A4 executive resume (Director / Head of AI / VP Track) for ' + resume.basics.name,
       content: compiledBioHtml,
       resumeTrack: 'executive',

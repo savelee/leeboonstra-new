@@ -25,7 +25,7 @@
     </style>
     <div class="print-only-header">
       <div class="print-name"><%= site.data.resume.basics.name %></div>
-      <div class="print-title"><%= page.resumeTrack === 'executive' ? 'AI Engineering Leader & Technical Director (Google Cloud OCTO) · Amsterdam / Remote' : site.data.resume.basics.label %></div>
+      <div class="print-title"><%= page.resumeTrack === 'executive' ? 'AI Engineering Leader · Staff AI Software Engineer & Tech Lead (Google Cloud OCTO) · Amsterdam / Remote' : site.data.resume.basics.label %></div>
       <div class="print-pronouns">
         <%= site.data.resume.basics.location.city %>, <%= site.data.resume.basics.location.country %> &nbsp;|&nbsp; Pronouns: <%= site.data.resume.basics.pronouns %>
       </div>
@@ -90,7 +90,7 @@
         <div class="print-only-summary">
           <h2>Executive Summary</h2>
           <% if (page.resumeTrack === 'executive') { %>
-            <p>AI Engineering Leader and Technical Director (Staff AI Software Engineer &amp; Tech Lead) in Google Cloud's Global Office of the CTO (OCTO), based in the Amsterdam area (working remote globally) with 20 years of software engineering experience and 10 years at Google. Advises Fortune 500 C-suite and CTO stakeholders, leads cross-functional engineering pods through zero-to-one R&amp;D-to-product graduation, and sets org-wide AI engineering, evaluation, and safety standards. Patent holder (US20250078820A1), O'Reilly and Apress author, author of Google/Kaggle AI engineering whitepapers read by 550,000+ developers, and keynote speaker at 50+ international conferences.</p>
+            <p>AI Engineering Leader (Staff AI Software Engineer &amp; Tech Lead) in Google Cloud's Global Office of the CTO (OCTO), based in the Amsterdam area (working remote globally) with 20 years of software engineering experience and 10 years at Google. Advises Fortune 500 C-suite and CTO stakeholders, leads cross-functional engineering pods through zero-to-one R&amp;D-to-product graduation, and sets org-wide AI engineering, evaluation, and safety standards. Patent holder (US20250078820A1), O'Reilly and Apress author, author of Google/Kaggle AI engineering whitepapers read by 550,000+ developers, and keynote speaker at 50+ international conferences.</p>
           <% } else { %>
             <p><%= site.data.resume.basics.summary %></p>
           <% } %>
