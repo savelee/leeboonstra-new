@@ -1,12 +1,10 @@
 # savelee/leeboonstra-new
 
-**savelee/leeboonstra-new** is a personal developer portfolio and technical blog built using the **Hexo** static site generator and hosted on **Firebase Hosting**.
+A personal website, technical blog, and portfolio for Lee Boonstra.
 
-### Overview
-- **Repository**: `savelee/leeboonstra-new` (branch: `master`)
-- **Type**: Static site / Hexo blog
-- **Purpose**: Publishes technical articles, speaking engagements, documentation, and portfolio content.
-- **Technology Stack**:
-  - **Core**: Node.js, Hexo static site framework
-  - **Frontend & Assets**: SASS, Workbox (PWA / Service Worker)
-  - **Deployment & Automation**: Firebase Hosting, GitHub Actions CI/CD
+- **Repository Type:** Hexo static site (`master` branch)
+- **Purpose:** Publishes technical articles, speaking engagements, resume data, and project documentation.
+- **Technology Stack:**
+  - **Core Engine:** Hexo (Node.js)
+  - **Styling & Assets:** SASS, JavaScript, Workbox (PWA)
+  - **Hosting & Deployment:** Firebase Hosting via GitHub Actions CI/CD
