@@ -15,8 +15,8 @@ favicon: /favicon.png
 #Header
 nav:
   Home: /
-  Built: built/
   Bio: about/
+  Built: built/
   Speaking: speaking/
   Writing: writing/
   Videos: videos/
