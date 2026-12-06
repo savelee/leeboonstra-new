@@ -20,7 +20,7 @@
     <div class="print-only-header">
       <div class="print-header-row">
         <div class="print-header-left">
-          <h1 class="print-name"><%= site.data.resume.basics.name %></h1>
+          <div class="print-name"><%= site.data.resume.basics.name %></div>
           <div class="print-title"><%= site.data.resume.basics.label %></div>
           <div class="print-pronouns">
             Pronouns: <%= site.data.resume.basics.pronouns %> &nbsp;|&nbsp; Born: 16 June 1983, Apeldoorn, Netherlands
@@ -52,37 +52,28 @@
         </div>
         <h1><%-page.title %></h1>
   
-        <h2 class="hidden"><%-page.subtitle %></h2>
+        <% if (page.subtitle) { %>
+        <h2 class="about-subtitle" style="font-size: 1.15rem; font-weight: 500; color: #475569; margin-bottom: 1.25rem; text-transform: none; font-family: 'Source Serif Pro', Georgia, serif;"><%- page.subtitle %></h2>
+        <% } %>
 
         <%- page.content %>
 
-        <!-- Rich JSON-LD Microdata: Connects profile targets directly to recruitment crawlers -->
+        <% if (page.layout === 'about' || page.layout === 'bio') { %>
+        <%
+          var profilePageLdJson = {
+            "@context": "https://schema.org",
+            "@type": "ProfilePage",
+            "url": "https://www.leeboonstra.dev/about/",
+            "mainEntity": {
+              "@id": "https://www.leeboonstra.dev/#person"
+            }
+          };
+        %>
+        <!-- Rich JSON-LD Microdata: Links ProfilePage directly to canonical #person entity -->
         <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "ProfilePage",
-          "mainEntity": {
-            "@type": "Person",
-            "name": "<%= site.data.resume.basics.name %>",
-            "jobTitle": "Staff AI Software Engineer & Tech Lead",
-            "worksFor": {
-              "@type": "Organization",
-              "name": "Google"
-            },
-            "knowsAbout": [
-              <% 
-                var allKws = []; 
-                site.data.resume.skills.forEach(function(group) { 
-                  group.keywords.forEach(function(kw) { 
-                    allKws.push(kw); 
-                  }); 
-                }); 
-              %>
-              <%- allKws.map(function(k) { return `"${k}"`; }).join(', ') %>
-            ]
-          }
-        }
+<%- JSON.stringify(profilePageLdJson, null, 2).replace(/<\//g, '<\\/') %>
         </script>
+        <% } %>
    
       </div>
       <div class="col-4 photocol">

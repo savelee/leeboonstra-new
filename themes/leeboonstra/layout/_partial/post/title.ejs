@@ -1,6 +1,6 @@
 <% if (post.link){ %>
   <% if (post.featured){ %>
-    <h1 class="hidden">Blog:Learn Machine Learning from a Google Artificial Intelligence Engineer</h1>
+    <h1 class="hidden">Lee Boonstra — Staff AI Software Engineer (Amsterdam / Remote)</h1>
     <h2 itemprop="headline" class="h1">
       <a class="<%= class_name %>" href="<%- url_for(post.link) %>" target="_blank" itemprop="url"><%- post.title %></a>
     </h2>
@@ -10,7 +10,7 @@
 <% } else if (post.title){ %>
   <% if (index){ %>
     <% if (highlight){ %>
-      <h1 class="hidden">Blog: Learn Machine Learning from a Google AI Engineer</h1>
+      <h1 class="hidden">Lee Boonstra — Staff AI Software Engineer (Amsterdam / Remote)</h1>
       <h2 itemprop="headline" class="h1">
         <a class="<%= class_name %>" href="<%- url_for(post.path) %>">
             <%- post.title %>

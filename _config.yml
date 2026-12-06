@@ -3,10 +3,10 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: Blog | Google AI Software Engineer, Author, Keynote Speaker
-subtitle: Hi my name is Lee. I'm a software engineer tech lead, advocate, a writer, innovator, a trainer and a public speaker.</span><br> <span>I create fixes & I fix headaches... Welcome to my dev blog.
-description: Blog of Google AI engineer Lee Boonstra, viral Prompt Engineering whitepaper author. Building & scaling production systems, MLOps, Generative AI & Conv AI.
-keywords: Generative AI, Gemini, Google AI, LLM, PaLM, Bard, ChatGPT, GPT, GPT4, LLaMA, Transformers, LaMDA, LLM, Large Language Models, Vertex AI, Dialogflow, Dialogue Flow, DialogueFlow, Dialog Flow, Chatbot platform, Bot Builder, Googler, Google developer advocate, O'Reilly Author, Writer, Apress Author, Applied AI Engineer, Contact Center AI, CCAI, Dialogflow CX, Dialogflow Essentials, Conversational AI, Speech, STT, TTS, NLP, NLU, NLP Tools, Google engineer, Conversational AI blog, Chatbot Case Studies, Voice bots, Voice Assistant, Google Assistant, Bot platform, Chat analytics, BERT, Chatbot with AI, Chatbot without coding, OpenAI, Claude
+title: Lee Boonstra | Staff AI Software Engineer (Amsterdam / Remote)
+subtitle: Hi my name is Lee. I'm a Staff AI software engineer, tech lead, writer, innovator, and keynote speaker based in the Amsterdam area (working remote).</span><br> <span>I create fixes & I fix headaches... Welcome to my dev blog.
+description: Lee Boonstra — Staff AI Software Engineer & Tech Lead (Amsterdam / Remote) at Google's Office of the CTO. Agentic AI, Physical AI, GraphRAG, LLMs, and Prompt Engineering whitepaper author.
+keywords: Staff AI Software Engineer, Staff Engineer Amsterdam, AI Engineer Amsterdam, Remote Staff AI Engineer, Applied AI Engineer, Generative AI Architect, Physical AI, Real2Sim, Multi-Agent Systems, GraphRAG, Spanner GQL, Gemini, Gemma, Claude, OpenAI, Mistral, Meta Llama, PyTorch, vLLM, Vertex AI, MLOps, Prompt Engineering, Spec-Driven Development, Google OCTO, O'Reilly Author, Apress Author, Keynote Speaker, Conversational AI, Speech AI, Dialogflow CX
 author: Lee Boonstra
 language: en
 timezone: Europe/Amsterdam
@@ -15,6 +15,7 @@ favicon: /favicon.png
 #Header
 nav:
   Home: /
+  Built: built/
   Bio: about/
   Speaking: speaking/
   Writing: writing/

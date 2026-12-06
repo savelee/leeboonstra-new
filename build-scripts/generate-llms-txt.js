@@ -27,17 +27,21 @@ const outputLlmsFullFile = path.join(rootDir, 'source', 'llms-full.txt');
 // 1. Write core llms.txt content
 const llmsContent = `# Lee Boonstra
 
-> Lee Boonstra is a Developer Advocate, Applied AI engineer, and technical author specializing in conversational AI, LLMs, and voice architectures.
+> Staff AI Software Engineer (Google Cloud OCTO) · Amsterdam / Remote · Gemini, Physical AI, Agentic Systems, Conversational AI · leeboonstra.dev
 
 ## Core Resources
-- [About Me](https://leeboonstra.dev/about) - Professional background and bio.
-- [Blog](https://leeboonstra.dev/blog) - Technical articles on AI, architecture, and development.
-- [Projects](https://leeboonstra.dev/projects) - Open-source AI tools and code repositories.
-- [Speaking](https://leeboonstra.dev/speaking) - Upcoming events and past conference presentations.
+- [Built — Shipped AI Systems, Patents, Books & Keynotes](https://www.leeboonstra.dev/built/) - Selected production systems (Real2Sim, Spanner GQL GraphRAG, Wendy's GenAI speech), patents (US20250078820A1), O'Reilly/Apress books, whitepapers, and keynotes.
+- [About & Staff AI Engineer Portfolio](https://www.leeboonstra.dev/about/) - Full biography, capabilities, and experience.
+- [Structured Resume (JSON)](https://www.leeboonstra.dev/about/resume.json) - Machine-readable JSON Resume for technical recruiters and AI agents.
+- [Structured Resume (Markdown)](https://www.leeboonstra.dev/about/resume.md) - Clean Markdown resume.
+- [Technical Blog](https://www.leeboonstra.dev/) - Engineering deep-dives on Agentic AI, GraphRAG, Physical AI, and LLMs.
+- [Speaking & Keynotes](https://www.leeboonstra.dev/speaking/) - 50+ international conference talks (Google I/O, Cloud Next).
+- [Writing & Books](https://www.leeboonstra.dev/writing/) - Published books (O'Reilly, Apress) and whitepapers.
+- [Videos](https://www.leeboonstra.dev/videos/) - Recorded technical talks and demos.
 
 ## Full Content Map
-- [Full Sitemap](https://leeboonstra.dev/sitemap.xml) - Complete list of all text assets.
-- [Full Blog Posts Aggregation](https://leeboonstra.dev/llms-full.txt) - The full plain-text raw markdown of all blog posts for zero-friction ingestion by AI scraping bots.
+- [Full Sitemap](https://www.leeboonstra.dev/sitemap.xml) - Complete list of all published pages.
+- [Full Blog Posts Aggregation](https://www.leeboonstra.dev/llms-full.txt) - Plain-text markdown of all published technical posts for zero-friction LLM ingestion.
 `;
 
 fs.writeFileSync(outputLlmsFile, llmsContent);
