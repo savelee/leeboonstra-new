@@ -25,9 +25,9 @@ const outputLlmsFile = path.join(rootDir, 'source', 'llms.txt');
 const outputLlmsFullFile = path.join(rootDir, 'source', 'llms-full.txt');
 
 // 1. Write core llms.txt content
-const llmsContent = `# Lee Boonstra
+const llmsContent = `# Lee Boonstra (he/they)
 
-> Staff AI Software Engineer & Prompt Engineer (Google Cloud OCTO) · Amsterdam / Remote · Gemini, Physical AI, Agentic Systems, Conversational AI · leeboonstra.dev
+> Staff AI Software Engineer & Prompt Engineer (Google Cloud OCTO) · Amsterdam / Remote · Gemini, Physical AI, Agentic Systems, Conversational AI · leeboonstra.dev (Pronouns: he/him, they/them)
 
 ## Core Resources
 - [Built — Shipped AI Systems, Patents, Books & Keynotes](https://www.leeboonstra.dev/built/) - Selected production systems (Real2Sim, Spanner GQL GraphRAG, Wendy's GenAI speech), patents (US20250078820A1), O'Reilly/Apress books, whitepapers, and keynotes.
@@ -169,6 +169,11 @@ try {
       if (dateMatch) {
         postDate = new Date(dateMatch[1]);
       }
+    }
+
+    // Skip future-dated scheduled posts to match Hexo's `future: false` config
+    if (postDate > new Date()) {
+      continue;
     }
 
     posts.push({

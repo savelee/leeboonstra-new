@@ -194,6 +194,32 @@
       ]
       },
       {
+      "source": "/llms*.txt",
+      "headers": [
+      {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+      },
+      {
+      "key": "Cache-Control",
+      "value": "max-age=3600"
+      }
+      ]
+      },
+      {
+      "source": "/about/resume.*",
+      "headers": [
+      {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+      },
+      {
+      "key": "Cache-Control",
+      "value": "max-age=3600"
+      }
+      ]
+      },
+      {
       "source": "/serviceworker.js",
       "headers": [
       {

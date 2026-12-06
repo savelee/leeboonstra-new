@@ -30,7 +30,7 @@ Everyone is talking about it: Generative AI and Large Language Models. To really
 
 LLMs are trained on massive datasets of text and code, and can generate text, translate languages, write different kinds of creative content, and answer your questions in an informative way. 
 
-In this talk, Lee Boonstra, Software Engineer Tech Lead and advocate will provide a beginner's guide to LLMs and generative AI technology. She explains what these technologies are, how they work, and what they can be used for. Let's be honest and also discuss the potential risks and benefits of these technologies, and how we can ensure that they are used for good and not for harm.
+In this talk, Lee Boonstra, Software Engineer Tech Lead and advocate will provide a beginner's guide to LLMs and generative AI technology. He explains what these technologies are, how they work, and what they can be used for. Let's be honest and also discuss the potential risks and benefits of these technologies, and how we can ensure that they are used for good and not for harm.
 
 * Introduction to LLMs and generative AI technology
 * How LLMs and generative AI technology work

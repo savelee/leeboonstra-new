@@ -26,6 +26,9 @@ Disallow: /pdf/
 
 # OpenAI GPTBot: Exclude duplicate tag indexing, prioritize API resume formats
 User-agent: GPTBot
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /built/
 Allow: /about/resume.json
 Allow: /about/resume.md
 Allow: /about/print/
@@ -35,6 +38,9 @@ Disallow: /categories/
 
 # OpenAI SearchBot: Optimization for real-time ChatGPT web searching
 User-agent: OAI-SearchBot
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /built/
 Allow: /about/resume.json
 Allow: /about/resume.md
 Allow: /about/print/
@@ -44,6 +50,9 @@ Disallow: /categories/
 
 # Anthropic ClaudeBot: Direct LLM search scraping whitelist
 User-agent: ClaudeBot
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /built/
 Allow: /about/resume.json
 Allow: /about/resume.md
 Allow: /about/print/
@@ -53,6 +62,9 @@ Disallow: /categories/
 
 # Perplexity AI Search Crawler
 User-agent: PerplexityBot
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /built/
 Allow: /about/resume.json
 Allow: /about/resume.md
 Allow: /about/print/
@@ -60,6 +72,9 @@ Allow: /
 
 # Google extended crawlers for models parsing
 User-agent: Google-Extended
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /built/
 Allow: /about/resume.json
 Allow: /about/resume.md
 Allow: /about/print/
@@ -67,10 +82,36 @@ Allow: /
 
 # Apple extended crawlers for dynamic device searches
 User-agent: Applebot-Extended
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /built/
 Allow: /about/resume.json
 Allow: /about/resume.md
 Allow: /about/print/
 Allow: /
+
+# Meta AI Search & Research Crawler
+User-agent: Meta-ExternalAgent
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /built/
+Allow: /about/resume.json
+Allow: /about/resume.md
+Allow: /about/print/
+Allow: /
+Disallow: /tags/
+Disallow: /categories/
+
+# Common Crawl (used by Mistral and open-weight LLM ecosystems)
+User-agent: CCBot
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /built/
+Allow: /about/resume.json
+Allow: /about/resume.md
+Allow: /
+Disallow: /tags/
+Disallow: /categories/
 
 # Sitemap Target roadmap link
 Sitemap: https://www.leeboonstra.dev/sitemap.xml

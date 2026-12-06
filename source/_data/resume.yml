@@ -14,16 +14,16 @@
 
 basics:
   name: "Lee Boonstra"
-  label: "Staff AI Software Engineer & Tech Lead, Global Office of the CTO, Google"
+  label: "Staff AI Software Engineer & Prompt Engineer (Google Cloud OCTO) · Amsterdam / Remote"
   image: "/images/lee-profile-2026-v2.jpg"
   email: "lee[at]leeboonstra.com"
   phone: ""
   url: "https://www.leeboonstra.dev"
   pronouns: "he/they"
   summary: |
-    Staff AI Software Engineer, Tech Lead, and Systems Architect with 10 years of experience within Google's Global Office of the CTO (OCTO) - Innovation Factory. Lee specializes in architecting Physical AI simulation pipelines, deterministic GraphRAG on Spanner Property Graphs, large-scale multi-agent coordination frameworks, and frontier enterprise AI platforms. Renowned as an industry benchmark author (O'Reilly, Apress, Kaggle's Prompt Engineering Guide with 400k+ downloads, and the global Spec-Driven Development whitepaper read by 300k+ engineers) and keynote speaker, Lee empowers engineering squads to sculpt complex AI systems using advanced agentic and physical simulation paradigms.
+    Lee Boonstra (he/they) is a Staff AI Software Engineer, Prompt Engineer, Tech Lead, and Systems Architect based in the Amsterdam area (working remote globally) with 10 years of experience within Google's Global Office of the CTO (OCTO) - Innovation Factory. He specializes in architecting Physical AI simulation pipelines, deterministic GraphRAG on Spanner Property Graphs, large-scale multi-agent coordination frameworks, and frontier enterprise AI platforms. Renowned as an industry benchmark author (O'Reilly, Apress, Kaggle's Prompt Engineering Guide with 400k+ downloads, and the global Spec-Driven Development whitepaper read by 300k+ engineers) and keynote speaker, he empowers engineering squads to sculpt complex AI systems using advanced agentic and physical simulation paradigms.
   location:
-    city: "Amstelveen"
+    city: "Amsterdam Area (Amstelveen / Remote)"
     region: "North Holland"
     countryCode: "NL"
     country: "Netherlands"

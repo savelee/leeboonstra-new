@@ -600,7 +600,7 @@ I specialize in delivering high-impact, code-forward sessions tailored to engine
     08-2014 | **Online** | [Preview](http://www.oreilly.com/pub/e/3100)
     
     Presentation: Apps in the multi-device world.  
-    We live in a multi-device world of phones, tablets, TVs, in-car navs, smart watches….And there is one thing all these devices have in common: HTML5. In this session Lee Boonstra, technical trainer at Sencha, will discuss some of the challenges and opportunities of developing for a multi-device world and how Sencha can help you create better experiences. She will also provide some inspiring client examples and case studies.
+    We live in a multi-device world of phones, tablets, TVs, in-car navs, smart watches….And there is one thing all these devices have in common: HTML5. In this session Lee Boonstra, technical trainer at Sencha, will discuss some of the challenges and opportunities of developing for a multi-device world and how Sencha can help you create better experiences. He will also provide some inspiring client examples and case studies.
     
 *   ### Dutch Mobile Conference 2014
     
@@ -613,14 +613,14 @@ I specialize in delivering high-impact, code-forward sessions tailored to engine
     04-2014 | **Amsterdam NL**
     
     Presentation: Apps in the multi-device world.  
-    We live in a multi-device world of phones, tablets, TVs, in-car navs, smart watches….And there is one thing all these devices have in common: HTML5. In this session Lee Boonstra, technical trainer at Sencha, will discuss some of the challenges and opportunities of developing for a multi-device world and how Sencha can help you create better experiences. She will also provide some inspiring client examples and case studies.
+    We live in a multi-device world of phones, tablets, TVs, in-car navs, smart watches….And there is one thing all these devices have in common: HTML5. In this session Lee Boonstra, technical trainer at Sencha, will discuss some of the challenges and opportunities of developing for a multi-device world and how Sencha can help you create better experiences. He will also provide some inspiring client examples and case studies.
     
 *   ### Sencha Paris Meetup Group
     
     04-2014 | **Online** | [Preview](https://speakerdeck.com/savelee/paris-sencha-meetup-apps-for-the-multi-device-world)
     
     Presentation: Apps in the multi-device world.  
-    We live in a multi-device world of phones, tablets, TVs, in-car navs, smart watches….And there is one thing all these devices have in common: HTML5. In this session Lee Boonstra, technical trainer at Sencha, will discuss some of the challenges and opportunities of developing for a multi-device world and how Sencha can help you create better experiences. She will also provide some inspiring client examples and case studies.
+    We live in a multi-device world of phones, tablets, TVs, in-car navs, smart watches….And there is one thing all these devices have in common: HTML5. In this session Lee Boonstra, technical trainer at Sencha, will discuss some of the challenges and opportunities of developing for a multi-device world and how Sencha can help you create better experiences. He will also provide some inspiring client examples and case studies.
     
 *   ### Sencha Workshop Milan
     
@@ -633,7 +633,7 @@ I specialize in delivering high-impact, code-forward sessions tailored to engine
     02-2014 | **Felix Mertis Amsterdam NL** | [Preview](https://speakerdeck.com/savelee/apps-for-the-multi-device-world)
     
     Presentation: Apps in the multi-device world.  
-    We live in a multi-device world of phones, tablets, TVs, in-car navs, smart watches….And there is one thing all these devices have in common: HTML5. In this session Lee Boonstra, technical trainer at Sencha, will discuss some of the challenges and opportunities of developing for a multi-device world and how Sencha can help you create better experiences. She will also provide some inspiring client examples and case studies.
+    We live in a multi-device world of phones, tablets, TVs, in-car navs, smart watches….And there is one thing all these devices have in common: HTML5. In this session Lee Boonstra, technical trainer at Sencha, will discuss some of the challenges and opportunities of developing for a multi-device world and how Sencha can help you create better experiences. He will also provide some inspiring client examples and case studies.
     
 *   ### Amsterdam Sencha Meetup Group
     
