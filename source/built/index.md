@@ -7,7 +7,17 @@ layout: built
 class: Built
 ---
 
-A curated overview of production AI systems, patents, published books, global whitepapers, and conference keynotes I have built and led as a **Staff AI Software Engineer** in **Google Cloud's Office of the CTO (OCTO)** — based in the **Amsterdam area (working remote globally)**.
+A curated overview of production AI systems, patents, published books, global whitepapers, executive AI strategy, and conference keynotes I have built and led as a **Staff AI Software Engineer & Tech Lead** in **Google Cloud's Global Office of the CTO (OCTO)** — advising Fortune 500 C-suite/CTO stakeholders, leading multi-engineer pods through zero-to-one R&D-to-product graduation, and setting org-wide AI engineering standards from the **Amsterdam area (working remote globally)**.
+
+## Executive AI Strategy, Org Design & Governance
+
+Technical leadership essays for CTOs, VPs of Engineering, and product executives navigating build-vs-buy, AI ROI, engineering culture, and model risk:
+
+- **[Learning the Hard Way: When Agents Build Agents (And the Culture Changes It Requires)](/ai-development/engineering-management/developer-workflow/learning-the-hard-way-when-agents-build-agents/)** — Org design, code review governance, and engineering culture shifts required when moving teams to autonomous coding agents.
+- **[Blaming the Developer for the AI Bill? You’re Managing Software Like It’s 1996.](/ai-development/engineering-management/developer-workflow/tokens/)** — AI unit economics, token ROI, and executive engineering management metrics for agentic delivery.
+- **[The Myth of the Neutral Default: Why Generative AI Reflects Our Blind Spots](/ai-development/responsible-ai/mlfairness/)** — Model risk, evaluation governance, and responsible AI auditing in production enterprise systems.
+
+---
 
 ## Shipped AI Systems & Technical Proof
 
@@ -21,7 +31,7 @@ Architected a deterministic GraphRAG engine executing compiled Graph Query Langu
 - **Deep dive:** [Reimagining the Supply Chain: Why Vector RAG Fails in Physical Operations (And How Agentic Knowledge Graphs Fix It)](/ai-architecture/knowledge-graphs/agents/graphsql/)
 
 ### Wendy's Nationwide GenAI Drive-Thru Speech Engine
-Technical Team Lead for the nationwide GenAI speech automation engine for Wendy's drive-thru ordering. Invented and patented the **Speech Utterance Finalizer** (`US20250078820A1`) to eliminate human deliberation audio fragmentation in noisy real-time voice pipelines.
+Led a cross-functional engineering pod (5 engineers) partnering with Wendy's executive leadership to launch a nationwide GenAI voice platform. Invented and patented the **Speech Utterance Finalizer** (`US20250078820A1`) to eliminate human deliberation audio fragmentation in noisy real-time voice pipelines.
 - **Measured impact:** **+20%** order accuracy, **-15%** customer wait time, **>1B** PR impressions, and recipient of the **Google Cloud Customer Empathy Award**.
 
 ### MultiDocAI — Time-Aware Legal Reasoning (Brazilian Supreme Court)
@@ -29,7 +39,7 @@ Architected a time-aware legal document reasoning pipeline for the Brazilian Sup
 - **Measured impact:** **87%** initial recall and precision up to **1.0**, regaining STF as a Tier-1 partner.
 
 ### Headless Agentic Platforms & RCE360 Omnichannel Architecture
-Designed headless streaming agentic platforms exposing managed enterprise agents via APIs, alongside orchestrating the open-source architecture of **RCE360** (622k-line omnichannel platform across Twilio, Business Messages, and Assistant; 5.5k personal unique lines of code) that shifted the Google Cloud CCAI roadmap toward CCaaS.
+Designed headless streaming agentic platforms exposing managed enterprise agents via APIs, alongside directing technical architecture for **RCE360** (622k LOC omnichannel reference platform across Twilio, Business Messages, and Assistant) that shifted the Google Cloud Contact Center AI (CCAI) product roadmap toward CCaaS.
 - **Deep dives:** [Headless Gemini Enterprise: Exposing Managed Agents via a Streaming API](/ai-architecture/agentic-platform/agents/gemini-enterprise-agents/) · [Learning the Hard Way: When Agents Build Agents](/ai-development/engineering-management/developer-workflow/learning-the-hard-way-when-agents-build-agents/)
 
 ---
@@ -67,6 +77,7 @@ Explore past events, slide decks, and recorded talks on [Speaking](/speaking/) a
 ## Code, Resume & Contact
 
 - **Full Bio & Experience:** [Staff AI Engineer Bio & Resume](/about/)
+- **Printable ATS Resumes:** [Staff+ IC Track (Frontier Labs)](/about/print/) · [Executive Track (Director / Head of AI / VP)](/about/print-executive/)
 - **Machine-Readable Resume:** [resume.json](/about/resume.json) · [resume.md](/about/resume.md)
 - **Open Source:** [GitHub (savelee)](https://github.com/savelee) · [Hugging Face (savelee)](https://huggingface.co/savelee)
 - **Connect:** [LinkedIn](https://www.linkedin.com/in/leeboonstra/) · [Contact](/contact/)

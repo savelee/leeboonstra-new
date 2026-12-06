@@ -216,12 +216,26 @@ hexo.extend.generator.register('resume_api_endpoints', function(locals) {
 
   routes.push({
     path: 'about/print/index.html',
-    layout: ['print_resume_layout'], // Custom standalone visual A4 template layout
+    layout: ['print_resume_layout'], // Track A: Big Tech / Frontier Labs (Staff+ IC)
     data: {
       title: 'Resume | ' + resume.basics.name + ' - Staff AI Software Engineer',
       subtitle: resume.basics.label,
-      description: 'Clean visual A4 sheet preview for ' + resume.basics.name,
+      description: 'ATS-safe A4 resume (Staff+ IC Track) for ' + resume.basics.name,
       content: compiledBioHtml,
+      resumeTrack: 'ic',
+      standalone: true
+    }
+  });
+
+  routes.push({
+    path: 'about/print-executive/index.html',
+    layout: ['print_resume_layout'], // Track B: Non-Big-Tech Executive (Director / Head of AI / VP)
+    data: {
+      title: 'Executive Resume | ' + resume.basics.name + ' - AI Engineering Leader & Technical Director',
+      subtitle: 'AI Engineering Leader & Technical Director (Google Cloud OCTO) · Amsterdam / Remote',
+      description: 'ATS-safe A4 executive resume (Director / Head of AI / VP Track) for ' + resume.basics.name,
+      content: compiledBioHtml,
+      resumeTrack: 'executive',
       standalone: true
     }
   });

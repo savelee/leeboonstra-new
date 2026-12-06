@@ -25,7 +25,7 @@
     </style>
     <div class="print-only-header">
       <div class="print-name"><%= site.data.resume.basics.name %></div>
-      <div class="print-title"><%= site.data.resume.basics.label %></div>
+      <div class="print-title"><%= page.resumeTrack === 'executive' ? 'AI Engineering Leader & Technical Director (Google Cloud OCTO) · Amsterdam / Remote' : site.data.resume.basics.label %></div>
       <div class="print-pronouns">
         <%= site.data.resume.basics.location.city %>, <%= site.data.resume.basics.location.country %> &nbsp;|&nbsp; Pronouns: <%= site.data.resume.basics.pronouns %>
       </div>
@@ -89,11 +89,18 @@
         <% if (page.layout === 'about' || page.layout === 'bio') { %>
         <div class="print-only-summary">
           <h2>Executive Summary</h2>
-          <p><%= site.data.resume.basics.summary %></p>
+          <% if (page.resumeTrack === 'executive') { %>
+            <p>AI Engineering Leader and Technical Director (Staff AI Software Engineer &amp; Tech Lead) in Google Cloud's Global Office of the CTO (OCTO), based in the Amsterdam area (working remote globally) with 20 years of software engineering experience and 10 years at Google. Advises Fortune 500 C-suite and CTO stakeholders, leads cross-functional engineering pods through zero-to-one R&amp;D-to-product graduation, and sets org-wide AI engineering, evaluation, and safety standards. Patent holder (US20250078820A1), O'Reilly and Apress author, author of Google/Kaggle AI engineering whitepapers read by 550,000+ developers, and keynote speaker at 50+ international conferences.</p>
+          <% } else { %>
+            <p><%= site.data.resume.basics.summary %></p>
+          <% } %>
         </div>
 
         <div class="print-only-skills">
-          <h2>Technical Skills</h2>
+          <h2><%= page.resumeTrack === 'executive' ? 'Executive Scope & Core Capabilities' : 'Technical Skills' %></h2>
+          <% if (page.resumeTrack === 'executive') { %>
+            <p class="ats-skill-line"><strong>Executive &amp; Organizational Leadership:</strong> Fortune 500 C-Suite / CTO Advisory, Zero-to-One R&amp;D-to-Product Graduation, Cross-Functional Engineering Pod Leadership, AI Governance &amp; Product Safety, Org-Wide Engineering Standards (Spec-Driven Development), Patent &amp; IP Strategy, Build-vs-Buy &amp; AI ROI Architecture</p>
+          <% } %>
           <% site.data.resume.skills.forEach(function(skillGroup) { %>
             <p class="ats-skill-line"><strong><%= skillGroup.name %>:</strong> <%= skillGroup.keywords.join(', ') %></p>
           <% }) %>
@@ -131,8 +138,8 @@
             <!-- Elite Networking & Strategic Horizons Callout -->
             <% if (page.layout === 'about' || page.layout === 'bio') { %>
             <div class="mt-4 networking-callout" style="font-size: 9pt; line-height: 1.5; border-left: 3px solid #e11d48; padding-left: 12px; color: #334155; text-align: left;">
-              <p class="mb-2"><strong>🚀 Elite Networking & Strategic Horizons:</strong> Fully engaged in driving generative AI architecture at Google, but keeping a selective open channel for next-level frontier AI initiatives. If your Big Tech AI lab is actively looking for high-leverage AI engineers to bridge the gap between experimental R&D and market-disrupting agentic AI infrastructure, let’s talk.</p>
-              <p class="mb-0 text-muted" style="font-size: 8pt; color: #64748b;"><strong>🛑 Note:</strong> Dedicated to my current scope; strictly not open to generic SWE, traditional cloud migration, legacy backend, non-staff, or non-remote roles.</p>
+              <p class="mb-2"><strong>🚀 Elite Networking & Strategic Horizons:</strong> Fully engaged in driving applied AI architecture in Google Cloud's Office of the CTO (OCTO), while keeping a selective channel open for high-leverage frontier AI opportunities.</p>
+              <p class="mb-0 text-muted" style="font-size: 8pt; color: #64748b;"><strong>🛑 Scope Filter:</strong> Open only to <strong>Staff+ IC roles at frontier AI labs</strong>, or <strong>Director / Head of AI / VP Engineering leadership roles outside Big Tech</strong> (Amsterdam area / remote). Strictly not open to generic SWE, legacy backend, non-staff IC, or non-remote roles.</p>
             </div>
             <% } %>
 
