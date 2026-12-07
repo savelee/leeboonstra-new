@@ -24,13 +24,7 @@
   </url>
   {% endfor %}
 
-  <!-- Machine-readable API Resumes & Clean Visual Preview Resume for HR bots -->
-  <url>
-    <loc>{{ config.url | uriencode }}about/print/</loc>
-    <lastmod>{{ sNow | formatDate }}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <!-- Machine-readable API Resumes (print preview routes are intentionally noindex and excluded) -->
   <url>
     <loc>{{ config.url | uriencode }}about/resume.json</loc>
     <lastmod>{{ sNow | formatDate }}</lastmod>
