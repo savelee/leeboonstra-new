@@ -111,7 +111,7 @@ When you hit resistance during multi-turn editing, you have two strategies:
 
 ### Debugging a Multi-Turn Conversation: The Rope Bridge
 
-To see how spatial reasoning, counting, and direction behave across model generations, let's replay the exact 5-turn conversation in order: **Dec 2025 Nano Banana Pro** → **Vertex AI `gemini-3.1-flash-image`** → **Vertex AI `gemini-nano-banana-2.1`** → **Vertex AI `gemini-3-pro-image`**:
+To see how spatial reasoning, counting, and direction behave across model generations, let's replay the exact 5-turn conversation in order: **Dec 2025 Nano Banana Pro** → **Vertex AI `gemini-3.1-flash-image`** → **Vertex AI `gemini-nano-banana-2.1`** → **Vertex AI `gemini-3-pro-image`** → **Vertex AI `gemini-nano-banana-3`**:
 
 | Category / Turn & Prompt | Model | Output | Notes |
 | :--- | :--- | :--- | :--- |
@@ -119,6 +119,7 @@ To see how spatial reasoning, counting, and direction behave across model genera
 | **Turn 1** *(same prompt)* | Vertex AI — `gemini-3.1-flash-image` | ![Rope bridge turn 1 — gemini-3.1-flash-image](/images/prompt-engineering-for-images/23-rope-bridge-turn1-g31.png) | Vertex AI Gemini 3.1 Flash Image baseline for Turn 1. |
 | **Turn 1** *(same prompt)* | Vertex AI — `gemini-nano-banana-2.1` | ![Rope bridge turn 1 — gemini-nano-banana-2.1](/images/prompt-engineering-for-images/23-rope-bridge-turn1-nb21.png) | **Major leap:** Bipedal robot with legs (no treads) and exactly 3 hikers on the first try. Still walking right-to-left. |
 | **Turn 1** *(same prompt)* | Vertex AI — `gemini-3-pro-image` | ![Rope bridge turn 1 — gemini-3-pro-image](/images/prompt-engineering-for-images/23-rope-bridge-turn1-g3pro.png) | Vertex AI Gemini 3 Pro Image baseline for Turn 1. |
+| **Turn 1** *(same prompt)* | Vertex AI — `gemini-nano-banana-3` | ![Rope bridge turn 1 — gemini-nano-banana-3](/images/prompt-engineering-for-images/23-rope-bridge-turn1-nb3.png) | Bipedal robot with articulated legs and backpack leading 3 hikers on the first try (walking right-to-left). |
 | <span class="non-google-divider">Non-Google models for reference</span> | | | |
 | **Turn 1** *(same prompt)* | Open-Weight (Self-Hosted) — `Stable Diffusion XL` | ![Rope bridge turn 1 — sdxl](/images/prompt-engineering-for-images/23-rope-bridge-turn1-sdxl.png) | Stateless T2I baseline (no native multi-turn chat state for Turns 2–5; see Full-Context Re-Anchor below). |
 | **Turn 1** *(same prompt)* | Open-Weight (Self-Hosted) — `Qwen-Image-2512` | ![Rope bridge turn 1 — qwen](/images/prompt-engineering-for-images/23-rope-bridge-turn1-qwen.png) | Stateless T2I baseline (no native multi-turn chat state for Turns 2–5; see Full-Context Re-Anchor below). |
@@ -127,28 +128,32 @@ To see how spatial reasoning, counting, and direction behave across model genera
 | **Turn 2** *(same prompt)* | Vertex AI — `gemini-3.1-flash-image` | ![Rope bridge turn 2 — gemini-3.1-flash-image](/images/prompt-engineering-for-images/24-rope-bridge-turn2-g31.png) | Vertex AI Gemini 3.1 Flash Image follow-up for left-to-right direction. |
 | **Turn 2** *(same prompt)* | Vertex AI — `gemini-nano-banana-2.1` | ![Rope bridge turn 2 — gemini-nano-banana-2.1](/images/prompt-engineering-for-images/24-rope-bridge-turn2-nb21.png) | **Solved on Turn 2:** Reversed cleanly to left-to-right, bipedal robot leading, exact count of 3 people preserved, consistent character designs. |
 | **Turn 2** *(same prompt)* | Vertex AI — `gemini-3-pro-image` | ![Rope bridge turn 2 — gemini-3-pro-image](/images/prompt-engineering-for-images/24-rope-bridge-turn2-g3pro.png) | Vertex AI Gemini 3 Pro Image follow-up for left-to-right direction. |
+| **Turn 2** *(same prompt)* | Vertex AI — `gemini-nano-banana-3` | ![Rope bridge turn 2 — gemini-nano-banana-3](/images/prompt-engineering-for-images/24-rope-bridge-turn2-nb3.png) | **Solved on Turn 2:** Cleanly reversed to left-to-right, bipedal robot leading with backpack, exact 3 hikers following single-file with consistent outfits. |
 | <span class="non-google-divider">Non-Google models for reference</span> | | | |
 | **Turn 2** *(same prompt)* | Open-Weight (Self-Hosted) — `SDXL` / `Qwen-Image-2512` / `Cosmos 3` | *Not supported natively — stateless text-to-image models cannot iteratively edit Turn 1 in place without conversation state (`thoughtSignature`).* | Evaluated on Turn 1 above and Full-Context Re-Anchor below. |
 | **Turn 3:** `The robot and people need to walk the reversed way.` | Dec 2025 — Nano Banana Pro | ![Rope bridge turn 3 — Nano Banana Pro](/images/prompt-engineering-for-images/25-rope-bridge-turn3-nano-banana-pro.png) | Direction improved, but robot still lacks legs and count drifted. |
 | **Turn 3** *(same prompt)* | Vertex AI — `gemini-3.1-flash-image` | ![Rope bridge turn 3 — gemini-3.1-flash-image](/images/prompt-engineering-for-images/25-rope-bridge-turn3-g31.png) | Vertex AI Gemini 3.1 Flash Image turn 3 reversal. |
 | **Turn 3** *(same prompt)* | Vertex AI — `gemini-nano-banana-2.1` | ![Rope bridge turn 3 — gemini-nano-banana-2.1](/images/prompt-engineering-for-images/25-rope-bridge-turn3-nb21.png) | Faithfully reversed Turn 2 back to right-to-left while preserving all 3 hikers and the bipedal robot. |
 | **Turn 3** *(same prompt)* | Vertex AI — `gemini-3-pro-image` | ![Rope bridge turn 3 — gemini-3-pro-image](/images/prompt-engineering-for-images/25-rope-bridge-turn3-g3pro.png) | Vertex AI Gemini 3 Pro Image turn 3 reversal. |
+| **Turn 3** *(same prompt)* | Vertex AI — `gemini-nano-banana-3` | ![Rope bridge turn 3 — gemini-nano-banana-3](/images/prompt-engineering-for-images/25-rope-bridge-turn3-nb3.png) | Faithfully reversed Turn 2 back to right-to-left while keeping the exact bipedal robot, bridge planks, and all 3 hikers intact. |
 | <span class="non-google-divider">Non-Google models for reference</span> | | | |
 | **Turn 3** *(same prompt)* | Open-Weight (Self-Hosted) — `SDXL` / `Qwen-Image-2512` / `Cosmos 3` | *Not supported natively — stateless text-to-image models have no prior turn context to reverse.* | Evaluated on Turn 1 above and Full-Context Re-Anchor below. |
 | **Turn 4:** `Keep this image, but the robot needs to walk with robot legs. also there are only 3 people walking behind him.` | Dec 2025 — Nano Banana Pro | ![Rope bridge turn 4 — Nano Banana Pro](/images/prompt-engineering-for-images/26-rope-bridge-turn4-nano-banana-pro.png) | Robot now has legs, but still 4 people instead of 3. |
 | **Turn 4** *(same prompt)* | Vertex AI — `gemini-3.1-flash-image` | ![Rope bridge turn 4 — gemini-3.1-flash-image](/images/prompt-engineering-for-images/26-rope-bridge-turn4-g31.png) | Vertex AI Gemini 3.1 Flash Image turn 4 refinement. |
 | **Turn 4** *(same prompt)* | Vertex AI — `gemini-nano-banana-2.1` | ![Rope bridge turn 4 — gemini-nano-banana-2.1](/images/prompt-engineering-for-images/26-rope-bridge-turn4-nb21.png) | Upgraded robot legs to exposed mechanical pistons while maintaining the exact scene and 3 hikers. |
 | **Turn 4** *(same prompt)* | Vertex AI — `gemini-3-pro-image` | ![Rope bridge turn 4 — gemini-3-pro-image](/images/prompt-engineering-for-images/26-rope-bridge-turn4-g3pro.png) | Vertex AI Gemini 3 Pro Image turn 4 refinement. |
+| **Turn 4** *(same prompt)* | Vertex AI — `gemini-nano-banana-3` | ![Rope bridge turn 4 — gemini-nano-banana-3](/images/prompt-engineering-for-images/26-rope-bridge-turn4-nb3.png) | **Zero pixel drift:** Recognized the robot already had bipedal legs and 3 hikers, locking the Turn 3 scene in place with zero unwanted edits. |
 | <span class="non-google-divider">Non-Google models for reference</span> | | | |
 | **Turn 4** *(same prompt)* | Open-Weight (Self-Hosted) — `SDXL` / `Qwen-Image-2512` / `Cosmos 3` | *Not supported natively — requires a separate inpainting/editing pipeline rather than multi-turn chat.* | Evaluated on Turn 1 above and Full-Context Re-Anchor below. |
 | **Turn 5:** `Keep this image, instead of 4 people we need 3 people.` | Dec 2025 — Nano Banana Pro | ![Rope bridge turn 5 — Nano Banana Pro](/images/prompt-engineering-for-images/27-rope-bridge-turn5-nano-banana-pro.png) | Finally reached 3 people and legged robot after 5 turns. |
 | **Turn 5** *(same prompt)* | Vertex AI — `gemini-3.1-flash-image` | ![Rope bridge turn 5 — gemini-3.1-flash-image](/images/prompt-engineering-for-images/27-rope-bridge-turn5-g31.png) | Vertex AI Gemini 3.1 Flash Image turn 5 final output. |
 | **Turn 5** *(same prompt)* | Vertex AI — `gemini-nano-banana-2.1` | ![Rope bridge turn 5 — gemini-nano-banana-2.1](/images/prompt-engineering-for-images/27-rope-bridge-turn5-nb21.png) | Held steady at 3 people with zero scene drift or hallucinated extras. |
 | **Turn 5** *(same prompt)* | Vertex AI — `gemini-3-pro-image` | ![Rope bridge turn 5 — gemini-3-pro-image](/images/prompt-engineering-for-images/27-rope-bridge-turn5-g3pro.png) | Vertex AI Gemini 3 Pro Image turn 5 final output. |
+| **Turn 5** *(same prompt)* | Vertex AI — `gemini-nano-banana-3` | ![Rope bridge turn 5 — gemini-nano-banana-3](/images/prompt-engineering-for-images/27-rope-bridge-turn5-nb3.png) | Held rock-steady at 3 hikers with zero scene drift or hallucinated extras across all 5 turns. |
 | <span class="non-google-divider">Non-Google models for reference</span> | | | |
 | **Turn 5** *(same prompt)* | Open-Weight (Self-Hosted) — `SDXL` / `Qwen-Image-2512` / `Cosmos 3` | *Not supported natively — stateless text-to-image models require a Full Context Reset instead of Turn 5 chat follow-ups.* | See Full-Context Re-Anchor results immediately below. |
 
-**Key takeaway on model progression:** What took Dec 2025 Nano Banana Pro five turbulent turns—battling tank treads, wrong directions, and drifting counts—**`gemini-nano-banana-2.1` solved cleanly in two turns**, keeping exact object counts and character continuity across every turn. As covered in [Part 1](/prompt-engineering/image-generation/prompt-engineering-for-images-part-1/#why-newer-models-improved-interleaved-visual-thinking), this jump is driven by **interleaved visual thinking** (planning and self-verifying an internal visual draft before rendering) combined with **`thoughtSignature` state preservation** across turns—the same capabilities that make newer models dramatically better at structured spatial tasks like floorplans and Real2Sim scenes.
+**Key takeaway on model progression:** What took Dec 2025 Nano Banana Pro five turbulent turns—battling tank treads, wrong directions, and drifting counts—both **`gemini-nano-banana-2.1`** and **`gemini-nano-banana-3`** solved cleanly in two turns, keeping exact object counts and character continuity across every turn. On **`gemini-nano-banana-3`**, Turns 4 and 5 show virtually zero background or character drift once the constraints are already met. As covered in [Part 1](/prompt-engineering/image-generation/prompt-engineering-for-images-part-1/#why-newer-models-improved-interleaved-visual-thinking), this jump is driven by **interleaved visual thinking** (planning and self-verifying an internal visual draft before rendering) combined with **`thoughtSignature` state preservation** across turns.
 
 ---
 
@@ -173,12 +178,13 @@ What happens when we combine all six conditioning components, prompt weights, an
 | **Vertex AI — `gemini-3.1-flash-image`** | ![Rope bridge re-anchor — gemini-3.1-flash-image](/images/prompt-engineering-for-images/28-rope-bridge-reanchor-g31.png) |
 | **Vertex AI — `gemini-nano-banana-2.1`** | ![Rope bridge re-anchor — gemini-nano-banana-2.1](/images/prompt-engineering-for-images/28-rope-bridge-reanchor-nb21.png) |
 | **Vertex AI — `gemini-3-pro-image`** | ![Rope bridge re-anchor — gemini-3-pro-image](/images/prompt-engineering-for-images/28-rope-bridge-reanchor-g3pro.png) |
+| **Vertex AI — `gemini-nano-banana-3`** | ![Rope bridge re-anchor — gemini-nano-banana-3](/images/prompt-engineering-for-images/28-rope-bridge-reanchor-nb3.png) |
 | <span class="non-google-divider">Non-Google models for reference</span> | |
 | **Open-Weight (Self-Hosted) — `Stable Diffusion XL`** | ![Rope bridge re-anchor generated by Stable Diffusion XL](/images/prompt-engineering-for-images/28-rope-bridge-reanchor-sdxl.png) |
 | **Open-Weight (Self-Hosted) — `Qwen-Image-2512`** | ![Rope bridge re-anchor generated by Qwen-Image-2512](/images/prompt-engineering-for-images/28-rope-bridge-reanchor-qwen.png) |
 | **Open-Weight (Self-Hosted) — `NVIDIA Cosmos 3`** | ![Rope bridge re-anchor generated by NVIDIA Cosmos 3](/images/prompt-engineering-for-images/28-rope-bridge-reanchor-cosmos3.png) |
 
-Notice something fascinating: even on **`gemini-nano-banana-2.1`**, the text-only re-anchor prompt nailed the bipedal robot, backpack, oil painting texture, and exact count of 3 brightly dressed hikers—*yet the robot and the 3 hikers are walking toward each other from opposite ends of the bridge*. Complex relative facing directions are still the Achilles' heel of text-only prompting.
+Notice the jump between generations: on **`gemini-nano-banana-2.1`**, the text-only re-anchor prompt nailed the bipedal robot, backpack, oil painting texture, and exact count of 3 brightly dressed hikers—*yet the robot and the 3 hikers walked toward each other from opposite ends of the bridge*. **`gemini-nano-banana-3` is the first model to crack this text-only spatial test on the first shot:** the bipedal robot with its hiking backpack leads on the right walking left-to-right, and all three brightly dressed hikers (blue, yellow, and red jackets) follow single-file behind it facing its backpack—without even needing a reference sketch.
 
 ---
 
@@ -195,12 +201,13 @@ When text alone cannot lock down exact spatial layout and facing direction, supp
 | **Vertex AI — `gemini-3.1-flash-image`** | ![Rope bridge I2I output — gemini-3.1-flash-image](/images/prompt-engineering-for-images/31-rope-bridge-i2i-g31.png) |
 | **Vertex AI — `gemini-nano-banana-2.1`** | ![Rope bridge I2I output — gemini-nano-banana-2.1](/images/prompt-engineering-for-images/31-rope-bridge-i2i-nb21.png) |
 | **Vertex AI — `gemini-3-pro-image`** | ![Rope bridge I2I output — gemini-3-pro-image](/images/prompt-engineering-for-images/31-rope-bridge-i2i-g3pro.png) |
+| **Vertex AI — `gemini-nano-banana-3`** | ![Rope bridge I2I output — gemini-nano-banana-3](/images/prompt-engineering-for-images/31-rope-bridge-i2i-nb3.png) |
 | <span class="non-google-divider">Non-Google models for reference</span> | |
 | **Open-Weight (Self-Hosted) — `Stable Diffusion XL`** | *Not supported natively in base text-to-image pipeline — requires a separate ControlNet (Canny/Lineart/Depth) or Img2Img adapter to condition on a reference sketch.* |
 | **Open-Weight (Self-Hosted) — `Qwen-Image-2512`** | *Not supported natively in text-to-image mode — requires a separate `Qwen-Image-Edit` or ControlNet pipeline for reference-sketch conditioning.* |
 | **Open-Weight (Self-Hosted) — `NVIDIA Cosmos 3`** | *Text-to-image checkpoint only (`Cosmos3-Super-Text2Image-4Step`) — sketch-conditioned image-to-image requires a dedicated image-conditioned checkpoint or ControlNet.* |
 
-The sketch immediately resolves every spatial ambiguity. On **`gemini-nano-banana-2.1`**, the bipedal robot leads on the right with its backpack, all three hikers follow in single file from left to right facing the robot's back, and the bridge geometry and mountain framing mirror the sketch while elevating it into a rich oil painting.
+The sketch immediately resolves every spatial ambiguity. On both **`gemini-nano-banana-2.1`** and **`gemini-nano-banana-3`**, the bipedal robot leads on the right with its backpack (with **`gemini-nano-banana-3`** faithfully mirroring the sketch's boxy-headed silhouette and exact bridge arc), all three hikers follow in single file from left to right facing the robot's back, and the mountain framing translates cleanly into a rich oil painting.
 
 ---
 
@@ -226,6 +233,7 @@ QUALITY: Incredibly detailed, sharp focus, volumetric light, photorealistic text
 | **Vertex AI — `gemini-3.1-flash-image`** | ![Elderly fisherman portrait generated on gemini-3.1-flash-image](/images/prompt-engineering-for-images/33-fisherman-full-prompt-g31.png) |
 | **Vertex AI — `gemini-nano-banana-2.1`** | ![Elderly fisherman portrait generated on gemini-nano-banana-2.1](/images/prompt-engineering-for-images/33-fisherman-full-prompt-nb21.png) |
 | **Vertex AI — `gemini-3-pro-image`** | ![Elderly fisherman portrait generated on gemini-3-pro-image](/images/prompt-engineering-for-images/33-fisherman-full-prompt-g3pro.png) |
+| **Vertex AI — `gemini-nano-banana-3`** | ![Elderly fisherman portrait generated on gemini-nano-banana-3](/images/prompt-engineering-for-images/33-fisherman-full-prompt-nb3.png) |
 | <span class="non-google-divider">Non-Google models for reference</span> | |
 | **Open-Weight (Self-Hosted) — `Stable Diffusion XL`** | ![Elderly fisherman portrait generated generated by Stable Diffusion XL](/images/prompt-engineering-for-images/33-fisherman-full-prompt-sdxl.png) |
 | **Open-Weight (Self-Hosted) — `Qwen-Image-2512`** | ![Elderly fisherman portrait generated generated by Qwen-Image-2512](/images/prompt-engineering-for-images/33-fisherman-full-prompt-qwen.png) |
@@ -248,6 +256,7 @@ Can the model respect exact outer dimensions (`12.0m × 8.0m`), exact fixture co
 | **Vertex AI — `gemini-3.1-flash-image`** | ![Convenience store floorplan generated by gemini-3.1-flash-image](/images/prompt-engineering-for-images/34-store-floorplan-g31.png) |
 | **Vertex AI — `gemini-nano-banana-2.1`** | ![Convenience store floorplan generated by gemini-nano-banana-2.1](/images/prompt-engineering-for-images/34-store-floorplan-nb21.png) |
 | **Vertex AI — `gemini-3-pro-image`** | ![Convenience store floorplan generated by gemini-3-pro-image](/images/prompt-engineering-for-images/34-store-floorplan-g3pro.png) |
+| **Vertex AI — `gemini-nano-banana-3`** | ![Convenience store floorplan generated by gemini-nano-banana-3](/images/prompt-engineering-for-images/34-store-floorplan-nb3.png) |
 | <span class="non-google-divider">Non-Google models for reference</span> | |
 | **Open-Weight (Self-Hosted) — `Stable Diffusion XL`** | ![Convenience store floorplan generated by sdxl](/images/prompt-engineering-for-images/34-store-floorplan-sdxl.png) |
 | **Open-Weight (Self-Hosted) — `Qwen-Image-2512`** | ![Convenience store floorplan generated by qwen](/images/prompt-engineering-for-images/34-store-floorplan-qwen.png) |
@@ -257,6 +266,7 @@ Can the model respect exact outer dimensions (`12.0m × 8.0m`), exact fixture co
 - **`gemini-3.1-flash-image`:** Strong layout overall, but over-counted the cooler to **7 doors** (asked for 6), introduced spelling typos (`DRINIRS COUNTER`, `CEELING`), duplicated `AISLE 3: HOUSEHOLD`, and mislabeled the right wall `NORTH WALL`.
 - **`gemini-nano-banana-2.1`:** Exact **6 cooler doors**, **zero spelling typos**, and the **only model to label `EAST WALL` accurately**—though it added a small unlabeled 4th shelf left of Aisle 1.
 - **`gemini-3-pro-image` (Selected for Exercise 2):** Exact **3 central gondolas** (no extra shelf), exact **6 cooler doors**, **zero spelling typos**, crisp `12.0m`/`8.0m`/`1.2m` dimensions, and unobstructed flow arrows (only minor flaw: right wall mislabeled `NORTH WALL`).
+- **`gemini-nano-banana-3`:** Crisp architectural blueprint with an added `0–5m` graphical scale bar and `(96 m²)` area header, exact **3 parallel gondolas**, exact **6 cooler doors**, **zero spelling typos** across every label, and clean dashed flow arrows (minor quirks: entrance drawn with hinged swing arcs despite the `DOUBLE SLIDING DOORS` label, and an extra unlabeled corner box above `STORAGE / RESTROOM`).
 
 ---
 
@@ -272,6 +282,7 @@ Next, we pass the winning floorplan from Exercise 1 (`gemini-3-pro-image`) with 
 | **Vertex AI — `gemini-3.1-flash-image`** | ![Convenience store interior projected by gemini-3.1-flash-image](/images/prompt-engineering-for-images/35-store-interior-blind-g31.png) |
 | **Vertex AI — `gemini-nano-banana-2.1`** | ![Convenience store interior projected by gemini-nano-banana-2.1](/images/prompt-engineering-for-images/35-store-interior-blind-nb21.png) |
 | **Vertex AI — `gemini-3-pro-image`** | ![Convenience store interior projected by gemini-3-pro-image](/images/prompt-engineering-for-images/35-store-interior-blind-g3pro.png) |
+| **Vertex AI — `gemini-nano-banana-3`** | ![Convenience store interior projected by gemini-nano-banana-3](/images/prompt-engineering-for-images/35-store-interior-blind-nb3.png) |
 | <span class="non-google-divider">Non-Google models for reference</span> | |
 | **Open-Weight (Self-Hosted) — `Stable Diffusion XL`** | *Not supported natively — base SDXL is text-to-image only and cannot read a 2D CAD floorplan to project a 3D interior without a separate ControlNet/adapter pipeline.* |
 | **Open-Weight (Self-Hosted) — `Qwen-Image-2512`** | *Not supported natively in text-to-image mode — blind 2D blueprint-to-3D interior projection requires a multimodal vision-language editing pipeline (`Qwen-Image-Edit`) or ControlNet.* |
@@ -280,7 +291,8 @@ Next, we pass the winning floorplan from Exercise 1 (`gemini-3-pro-image`) with 
 **Audit of Exercise 2:**
 - **`gemini-3.1-flash-image`:** Kept the 3 gondolas and 6 cooler doors, but rotated the perspective and pushed the checkout counter to the far back-right wall (adding a phantom door next to it) rather than the front-right southeast corner.
 - **`gemini-nano-banana-2.1`:** Dropped to **2 central gondolas** instead of 3, split the cold drinks cooler across two walls (8 doors total), and pushed the checkout counter to the back-right wall with an extra door.
-- **`gemini-3-pro-image`:** The **only model that followed the blueprint accurately**—exact **3 parallel gondolas** running straight north-to-south from the entrance, the **6-door cold drinks cooler** flat against the north wall, the **storage room door inline with the coffee & hot food area** in the back-left recess, the **ATM and magazine rack** along the left wall, and the **L-shaped 2-register checkout counter** in the front-right corner.
+- **`gemini-3-pro-image`:** Followed the blueprint cleanly—exact **3 parallel gondolas** running straight north-to-south from the entrance, the **6-door cold drinks cooler** flat against the north wall, the **storage room door inline with the coffee & hot food area** in the back-left recess, the **ATM and magazine rack** along the left wall, and the **L-shaped 2-register checkout counter** in the front-right corner.
+- **`gemini-nano-banana-3`:** Major step up over `2.1`—recovers the exact **3 parallel central gondolas** (Snacks, Grocery, Household), exact **6-door cold drinks cooler** on the back wall, **ATM and magazine rack** on the left wall, and **restroom door + coffee/hot-food station** in the back-left corner, with realistic glass storefront windows on the right (only minor quirk: the L-shaped checkout counter sits slightly deeper toward the back-right wall alongside a low window display rack).
 
 ---
 
@@ -295,6 +307,7 @@ Finally, we keep the prompt intentionally **open-ended**—specifying only the t
 | **Vertex AI — `gemini-3.1-flash-image`** | ![AI Agent Architecture diagram (Tech Book) generated by gemini-3.1-flash-image](/images/prompt-engineering-for-images/36-agent-diagram-techbook-g31.png) |
 | **Vertex AI — `gemini-nano-banana-2.1`** | ![AI Agent Architecture diagram (Tech Book) generated by gemini-nano-banana-2.1](/images/prompt-engineering-for-images/36-agent-diagram-techbook-nb21.png) |
 | **Vertex AI — `gemini-3-pro-image`** | ![AI Agent Architecture diagram (Tech Book) generated by gemini-3-pro-image](/images/prompt-engineering-for-images/36-agent-diagram-techbook-g3pro.png) |
+| **Vertex AI — `gemini-nano-banana-3`** | ![AI Agent Architecture diagram (Tech Book) generated by gemini-nano-banana-3](/images/prompt-engineering-for-images/36-agent-diagram-techbook-nb3.png) |
 | <span class="non-google-divider">Non-Google models for reference</span> | |
 | **Open-Weight (Self-Hosted) — `Stable Diffusion XL`** | ![AI Agent Architecture diagram (Tech Book) generated by sdxl](/images/prompt-engineering-for-images/36-agent-diagram-sdxl.png) |
 | **Open-Weight (Self-Hosted) — `Qwen-Image-2512`** | ![AI Agent Architecture diagram (Tech Book) generated by qwen](/images/prompt-engineering-for-images/36-agent-diagram-qwen.png) |
@@ -303,6 +316,7 @@ Finally, we keep the prompt intentionally **open-ended**—specifying only the t
 | **Vertex AI — `gemini-3.1-flash-image`** | ![AI Agent diagram (Kids' Book) generated by gemini-3.1-flash-image](/images/prompt-engineering-for-images/37-agent-diagram-kids-g31.png) |
 | **Vertex AI — `gemini-nano-banana-2.1`** | ![AI Agent diagram (Kids' Book) generated by gemini-nano-banana-2.1](/images/prompt-engineering-for-images/37-agent-diagram-kids-nb21.png) |
 | **Vertex AI — `gemini-3-pro-image`** | ![AI Agent diagram (Kids' Book) generated by gemini-3-pro-image](/images/prompt-engineering-for-images/37-agent-diagram-kids-g3pro.png) |
+| **Vertex AI — `gemini-nano-banana-3`** | ![AI Agent diagram (Kids' Book) generated by gemini-nano-banana-3](/images/prompt-engineering-for-images/37-agent-diagram-kids-nb3.png) |
 | <span class="non-google-divider">Non-Google models for reference</span> | |
 | **Open-Weight (Self-Hosted) — `Stable Diffusion XL`** | ![AI Agent diagram (Kids' Book) generated by sdxl](/images/prompt-engineering-for-images/37-agent-diagram-kids-sdxl.png) |
 | **Open-Weight (Self-Hosted) — `Qwen-Image-2512`** | ![AI Agent diagram (Kids' Book) generated by qwen](/images/prompt-engineering-for-images/37-agent-diagram-kids-qwen.png) |
@@ -313,6 +327,7 @@ Because both prompts deliberately omit layout instructions—pairing only the ta
 - **`gemini-3.1-flash-image`:** Good overall diagram flow in both versions, but still drops into text artifacts under dense copy—garbled text inside the Tech Book's `USER PROMPT` box (`'tskling you mald...'`), a typo in the Kids' Book (`rain-bowoster`), and a duplicated `Knowledge` folder.
 - **`gemini-nano-banana-2.1`:** The cleanest publication-ready result across both prompts—zero typos in the Tech Book (including a clear `Short-Term Memory` / `Long-Term Memory` split and `Action / Observation` loop) and a cohesive 6-step *"Space Party Plan!"* storyboard in the Kids' Book (*The Guidebook*, *Brain's Archives*, *Extra Help!*).
 - **`gemini-3-pro-image`:** Delivers a crisp monochrome print-ready block diagram for the Tech Book (with a few redundant arrows around `TOOLS` and `MEMORY`) and strong visual metaphors in the Kids' Book (*Agent Artie*, *The Rule Book*, *The Treasure Chest*, *The Gadget Belt*), though it repeats two callout bubbles (`Figuring things out!` and `Using special powers!`).
+- **`gemini-nano-banana-3`:** Produces the most textbook-ready Tech Book diagram of the set (`FIGURE 4.2 — ARCHITECTURE OF AN AI AGENT`)—with **zero spelling typos** across dozens of dense labels, a clean `ReAct / Chain-of-Thought` cognitive loop (`THOUGHT → ACTION → OBSERVATION`), a `Short-Term` / `Long-Term` memory split, and a color-coded arrow legend at the bottom. The Kids' Book output is an equally clear 6-step *"plan a picnic this Saturday"* storyboard (only minor micro-text smudge on the tiny checklist clipboard in Step 4).
 
 ---
 
@@ -365,7 +380,7 @@ Use this four-block blueprint when crafting production prompts:
 Mastering image generation is iterative, subjective, and non-deterministic—and the rules have evolved quickly as models moved from legacy U-Net diffusion pipelines to **native multimodal Transformers** with **interleaved visual thinking**:
 
 - **Pick the right model—and remember prompts are tied to models:** Image models differ significantly across vendors and companies (latent diffusion U-Nets, flow-matching DiTs, and native multimodal Transformers). In this series, I ran the **exact same prompt** across Google and non-Google models so you can compare how each interprets identical instructions, but in practice **what works for one model does not necessarily work for another**. Match the model to the task (photorealism, legible diagrams, multi-turn editing, 2D-to-3D spatial reasoning, or self-hosted privacy) and adapt your prompting style accordingly.
-- **Architecture matters:** Imagen uses latent diffusion, whereas Gemini native image models (`gemini-3.1-flash-image`, `gemini-nano-banana-2.1`, `gemini-3-pro-image`) generate images directly inside a unified multimodal Transformer via `generateContent`, planning and self-verifying internal visual drafts before returning the final pixels.
+- **Architecture matters:** Imagen uses latent diffusion, whereas Gemini native image models (`gemini-3.1-flash-image`, `gemini-nano-banana-2.1`, `gemini-3-pro-image`, `gemini-nano-banana-3`) generate images directly inside a unified multimodal Transformer via `generateContent`, planning and self-verifying internal visual drafts before returning the final pixels.
 - **Write narrative prose, not tag soup:** For Gemini native image models, descriptive full sentences and **positive phrasing** outperform legacy comma-separated keyword lists and negative-prompt workarounds (and Gemini has no dedicated `negativePrompt` API field).
 - **Natural language hierarchy replaces legacy weights:** Syntax like `(word::1.5)` and `((()))` is not parsed as mathematical multipliers in Gemini—it only works semantically as an emphasis cue. Placing priority concepts early with richer descriptive detail is the officially supported approach.
 - **State and spatial references unlock hard tasks:** Passing `thoughtSignature` across multi-turn API calls preserves object counts and continuity, while **Image-to-Image sketches and CAD floorplans** remain essential when exact 2D layout, relative facing direction, or Real2Sim spatial fidelity is required.

@@ -12,7 +12,7 @@ categories:
   - Prompt Engineering
   - Image Generation
 featured: featured-prompt-images-part-1
-date: 2026-12-12 10:00:00
+date: 2026-12-14 10:00:00
 ---
 
 How Diffusion Models and native multimodal Transformers turn text embeddings into pixels, what Nano Banana and Vertex AI controls actually do, and why newer models with interleaved visual thinking made such a dramatic leap.
@@ -40,7 +40,7 @@ The guide's practical patterns, derived from Google Cloud OCTO (Office of the CT
 
 Core prompt engineering concepts that emerged from that work included giving the AI structure instead of just a wish, providing clear instructions over vague constraints, and using precise generation parameters like Temperature and Top-P.
 
-In **Prompt Engineering for Images**, we apply those exact principles to the visual domain of text-to-image generation. Across these three posts, we analyze the underlying Diffusion Model architecture, walk through the controls available in Vertex AI, and demonstrate concrete prompting techniques—comparing untouched Dec 2025 originals side by side with newer Vertex AI Gemini image models (`gemini-3.1-flash-image`, `gemini-nano-banana-2.1`, and `gemini-3-pro-image`) as well as self-hosted non-Google open-weight models (`Stable Diffusion XL`, `Qwen-Image-2512`, and `NVIDIA Cosmos 3`) on the exact same prompts.
+In **Prompt Engineering for Images**, we apply those exact principles to the visual domain of text-to-image generation. Across these posts, we analyze the underlying Diffusion Model architecture, walk through the controls available in Vertex AI, and demonstrate concrete prompting techniques—comparing untouched Dec 2025 originals side by side with newer Vertex AI Gemini image models (`gemini-3.1-flash-image`, `gemini-nano-banana-2.1`, `gemini-3-pro-image`, and the newly released **`gemini-nano-banana-3`**) as well as self-hosted non-Google open-weight models (`Stable Diffusion XL`, `Qwen-Image-2512`, and `NVIDIA Cosmos 3`) on the exact same prompts.
 
 ---
 
@@ -48,9 +48,9 @@ In **Prompt Engineering for Images**, we apply those exact principles to the vis
 
 Image generation is where human language meets the machine canvas, and it is one of the fastest-evolving spaces in AI. This series analyzes text-to-image prompting techniques, focusing on Google's image models: the Gemini Image models available in Vertex AI Model Garden and the consumer-facing Gemini App image models widely known as **Nano Banana**. All of these models are built from the ground up as natively multimodal—meaning they simultaneously process and understand text and visual data—which is crucial for translating written instructions into precise visual output.
 
-The style and realism of the final image vary significantly depending on the specific model implementation. Google's dedicated diffusion architecture is **Imagen** (a latent diffusion model developed by Google DeepMind and Research). By contrast, **Gemini Image** (including **Nano Banana** in the Gemini App and **`gemini-3-pro-image`**, **`gemini-3.1-flash-image`**, and **`gemini-nano-banana-2.1`** in Vertex AI) generates images natively inside a **unified multimodal Transformer** via `generateContent`—not by handing off prompts to a separate U-Net. Crucially, the Gemini Image models in Vertex AI and newer generations can behave quite differently even on identical prompts.
+The style and realism of the final image vary significantly depending on the specific model implementation. Google's dedicated diffusion architecture is **Imagen** (a latent diffusion model developed by Google DeepMind and Research). By contrast, **Gemini Image** (including **Nano Banana** in the Gemini App and **`gemini-3-pro-image`**, **`gemini-3.1-flash-image`**, **`gemini-nano-banana-2.1`**, and **`gemini-nano-banana-3`** in Vertex AI) generates images natively inside a **unified multimodal Transformer** via `generateContent`—not by handing off prompts to a separate U-Net. Crucially, the Gemini Image models in Vertex AI and newer generations can behave quite differently even on identical prompts.
 
-For example, **Gemini 2.5 Flash Image** yields a more stylized, illustration-leaning aesthetic, whereas **Gemini 3 Pro Image** and **`gemini-nano-banana-2.1`** produce far higher realism and tighter prompt adherence. Understanding *why* this divergence occurs—even with identical prompts—is central to mastering text-to-image prompting.
+For example, **Gemini 2.5 Flash Image** yields a more stylized, illustration-leaning aesthetic, whereas **Gemini 3 Pro Image**, **`gemini-nano-banana-2.1`**, and **`gemini-nano-banana-3`** produce far higher realism and tighter prompt adherence. Understanding *why* this divergence occurs—even with identical prompts—is central to mastering text-to-image prompting.
 
 > **Important Note — Models Differ Across Vendors, and Prompts Are Tied to Models:** Image generation models vary widely across companies and architectures—from latent diffusion U-Nets (such as Stable Diffusion XL and Imagen) and flow-matching Diffusion Transformers (such as Qwen-Image and NVIDIA Cosmos 3) to native multimodal Transformers with interleaved visual thinking (Gemini Image). Always pick the model that best fits your specific task (photorealism, legible typography, multi-turn editing, 2D-to-3D spatial reasoning, or self-hosted deployment). Throughout Parts 2 and 3, I intentionally run the **exact same prompt** across Google and non-Google models so you can directly see how each model responds—but keep in mind that **prompts are tightly coupled to the model you target**. What works well for one model does not necessarily work for another, and in production you should tailor your prompt style (narrative prose vs. tag lists, positive phrasing vs. negative prompts, or native multimodal edits vs. ControlNet adapters) to the specific model you choose.
 
@@ -107,13 +107,17 @@ Your text prompt acts as a **conditioning signal** that guides every denoising s
 
 ## Nano Banana
 
-The nickname **Nano Banana** originated from an internal placeholder codename that went viral when the model was first tested anonymously on public evaluation leaderboards. The name stuck and became the popular shorthand for Google's natively multimodal Gemini image generation and editing capability across the Gemini app, Google Photos (*"Help me edit"*), and developer APIs—now evolved to **`gemini-nano-banana-2.1`** on Vertex AI.
+The nickname **Nano Banana** originated from an internal placeholder codename that went viral when the model was first tested anonymously on public evaluation leaderboards. The name stuck and became the popular shorthand for Google's natively multimodal Gemini image generation and editing capability across the Gemini app, Google Photos (*"Help me edit"*), and developer APIs—progressing from **`gemini-nano-banana-2.1`** to the December 2026 release of **`gemini-nano-banana-3`** on Vertex AI.
 
 What makes Gemini image models unique is their native multimodal architecture. Rather than bolting a separate text model onto a separate image generator, Gemini processes text and images in a single unified model. This enables strong character and product likeness consistency across revisions, multi-image composition, and logical reasoning about visual content.
 
+### What's New in Nano Banana 3 (`gemini-nano-banana-3`)
+
+Launched on December 8, 2026 ([SiliconANGLE](https://siliconangle.com/2026/12/08/googles-nano-banana-3-launches-with-more-precise-editing-tools/)), **Nano Banana 3** is Google's most advanced image model, rolling out across the Gemini app, Google Search, and Google Workspace apps for AI Pro and Ultra subscribers alongside the Vertex AI endpoint (`gemini-nano-banana-3` on `locations/global`). Whereas earlier image generators treated every render as a flat bitmap that had to be regenerated from scratch whenever one detail went wrong, Nano Banana 3 moves directly into production-grade editing: users can tap a single object to edit it in isolation, automatically decompose a flat image into separate editable layers (background, foreground objects, and text, with occluded pixels filled in behind them), and export **transparent PNGs** (native RGBA alpha channel) or **editable SVGs** for the first time. Despite the jump in spatial control, typography, and editing precision, API pricing stays flat at **$1.50 per million input tokens** and **$30 per million output tokens**.
+
 ### Why Newer Models Improved: Interleaved Visual Thinking
 
-If you have noticed that recent Gemini image models (`gemini-3-pro-image`, `gemini-3.1-flash-image`, and **`gemini-nano-banana-2.1`**) suddenly handle photorealism, exact object counts, typography, and structured layouts—such as architectural floorplans or Real2Sim scenes—far better than earlier diffusion models, the leap comes from four concrete architectural shifts:
+If you have noticed that recent Gemini image models (`gemini-3-pro-image`, `gemini-3.1-flash-image`, **`gemini-nano-banana-2.1`**, and **`gemini-nano-banana-3`**) suddenly handle photorealism, exact object counts, typography, and structured layouts—such as architectural floorplans or Real2Sim scenes—far better than earlier diffusion models, the leap comes from four concrete architectural shifts:
 
 1. **Interleaved Visual Thinking (Test-Time Compute for Images):** Older diffusion models compressed your prompt into a single static text embedding and ran one blind denoising pass with zero self-checking. Structured layouts like floorplans failed constantly because a single pass cannot verify wall connectivity, room adjacency, or label placement. Newer Gemini image models run an internal multi-step reasoning loop before returning the final pixels:
    - **Plan (`text`, `thought`):** Reason in text about spatial layout, geometry, and constraints.
@@ -124,7 +128,7 @@ If you have noticed that recent Gemini image models (`gemini-3-pro-image`, `gemi
 3. **Stateful Multi-Turn Memory (`thoughtSignature`):** Passing the model's `thoughtSignature` across turns preserves exact spatial and object-identity state during iterative edits instead of drifting or hallucinating extra objects.
 4. **High-Resolution Native Training & Typography:** Training natively at higher aspect-ratio-preserving resolutions (`1K`–`4K`) with strong text alignment eliminated the warped lines and garbled labels that previously ruined diagrams and floorplans.
 
-Keep this shift in mind as you read Parts 2 and 3: every side-by-side comparison with **`gemini-nano-banana-2.1`** shows these improvements in action—and reveals which edge cases still require explicit prompt engineering.
+Keep this shift in mind as you read Parts 2 and 3: every side-by-side comparison with **`gemini-nano-banana-2.1`** and **`gemini-nano-banana-3`** shows these improvements in action—and reveals which edge cases still require explicit prompt engineering.
 
 ---
 
@@ -132,7 +136,7 @@ Keep this shift in mind as you read Parts 2 and 3: every side-by-side comparison
 
 Using Gemini Image models in **Vertex AI** offers granular control over output parameters that consumer interfaces do not expose. When generating print-ready assets, commercial creatives, or automated application workflows, Vertex AI Model Garden and the Vertex AI API expose explicit configuration controls:
 
-- **Model Selection:** Choose the exact Gemini Image model version (e.g., `gemini-3-pro-image`, `gemini-3.1-flash-image`, `gemini-nano-banana-2.1`).
+- **Model Selection:** Choose the exact Gemini Image model version (e.g., `gemini-3-pro-image`, `gemini-3.1-flash-image`, `gemini-nano-banana-2.1`, `gemini-nano-banana-3`).
 - **Output Format:** Specify `Image` only or `Image & Text` (`responseModalities`).
 - **Resolution and Aspect Ratio:** Set exact aspect ratios (e.g., `1:1`, `4:3`, `16:9`) and output resolutions (`1K`, `2K`, `4K`).
 - **File Type:** Choose PNG or JPEG output.
