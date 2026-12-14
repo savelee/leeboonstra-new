@@ -4,8 +4,8 @@ description: "An empirical inclusivity stress-test of 10 minimal prompts across 
 date: 2027-01-11 10:00:00
 author: Lee Boonstra
 categories:
-  - Prompt Engineering
-  - Image Generation
+  - [Prompt Engineering, Image Generation]
+  - [Responsible AI]
 tags:
   - Prompt Engineering
   - Image Generation
