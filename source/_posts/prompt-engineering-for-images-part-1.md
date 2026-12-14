@@ -133,7 +133,7 @@ Keep this shift in mind as you read Parts 2 and 3: every side-by-side comparison
 
 ---
 
-## Gemini Image in Vertex AI
+## Gemini Image Generation in Vertex AI
 
 Using Gemini Image models in **Vertex AI** offers granular control over output parameters that consumer interfaces do not expose. When generating print-ready assets, commercial creatives, or automated application workflows, Vertex AI Model Garden and the Vertex AI API expose explicit configuration controls:
 
@@ -176,4 +176,4 @@ An image model does not read a prompt the way a human does. It passes your words
 - **The Weight of Words:** Models typically prioritize concepts introduced early in the prompt. Think of the opening words as a **mental spotlight** that heavily influences composition.
 - **The Pitfall of Ambiguity:** Abstract words like *"great"* or *"good"* carry almost no visual signal. Concrete visual adjectives like *"dramatic"*, *"vibrant"*, or *"ominous"* give the denoising process actionable direction.
 
-In [Part 2](/prompt-engineering/image-generation/prompt-engineering-for-images-part-2/), we put this theory into practice with the **Six-Component Framework**, negative prompting, and prompt weighting—comparing untouched Dec 2025 originals against newer Vertex AI Gemini image models and self-hosted open-weight reference models on the exact same prompts.
+In [Part 2](/prompt-engineering/image-generation/prompt-engineering-for-images-part-2/) *(publishing one week from this release)*, we put this theory into practice with the **Six-Component Framework**, negative prompting, and prompt weighting—comparing untouched Dec 2025 originals against newer Vertex AI Gemini image models and self-hosted open-weight reference models on the exact same prompts.
