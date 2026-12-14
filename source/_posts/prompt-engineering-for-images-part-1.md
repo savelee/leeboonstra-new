@@ -24,10 +24,6 @@ How Diffusion Models and native multimodal Transformers turn text embeddings int
 > - [Part 4: What's Next — Multi-Reference Conditioning, Agentic Visual QA, SynthID, and Real2Sim World Models](/prompt-engineering/image-generation/prompt-engineering-for-images-part-4/)
 > - [Part 5: Testing Inclusivity, Defaults, and Blind Spots Across 9 Image Models](/prompt-engineering/image-generation/prompt-engineering-for-images-inclusivity/)
 
----
-
-## Preface
-
 This five-part series is a direct continuation of the conversation started by the *Prompt Engineering Guide*. That guide, which offered accessible expert insights and best practices for using Gemini in Vertex AI, achieved viral status shortly after its revised release:
 
 - **Viral Downloads and Reach:** Over 400k unique downloads on Kaggle, with the second release accumulating 360k unique views and over 550k total views in the first two weeks alone.
