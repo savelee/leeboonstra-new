@@ -1,6 +1,6 @@
 ---
 title: "Prompt Engineering for Images (Part 4): What's Next — Multi-Reference Conditioning, Agentic Visual QA, SynthID, and Real2Sim World Models"
-date: 2027-01-02 10:00:00
+date: 2027-01-04 10:00:00
 author: Lee Boonstra
 categories:
   - Prompt Engineering
@@ -15,6 +15,7 @@ tags:
   - Physical AI
   - Vertex AI
 featured: featured-prompt-images-part-4
+description: "Explore the frontier beyond single-image prompting: zero-LoRA multi-reference conditioning, agentic visual QA loops, SynthID & C2PA provenance, search-grounded visuals, and multi-view Real2Sim World Models."
 excerpt: "Explore the frontier beyond single-image prompting: zero-LoRA multi-reference conditioning, agentic visual QA loops, SynthID & C2PA provenance, search-grounded visuals, and multi-view Real2Sim World Models."
 ---
 
@@ -46,6 +47,7 @@ blockquote p:last-child {
 > - [Part 2: Positive Construction, Negative Prompts, and Prompt Weights](/prompt-engineering/image-generation/prompt-engineering-for-images-part-2/)
 > - [Part 3: Multi-Turn Refinement, Image-to-Image Re-Anchoring, and Best Practices](/prompt-engineering/image-generation/prompt-engineering-for-images-part-3/)
 > - **Part 4: What's Next — Multi-Reference Conditioning, Agentic Visual QA, SynthID, and Real2Sim World Models** *(this post)*
+> - [Part 5: Testing Inclusivity, Defaults, and Blind Spots Across 9 Image Models](/prompt-engineering/image-generation/prompt-engineering-for-images-inclusivity/)
 
 ---
 
@@ -53,7 +55,7 @@ blockquote p:last-child {
 
 Across [Part 1](/prompt-engineering/image-generation/prompt-engineering-for-images-part-1/), [Part 2](/prompt-engineering/image-generation/prompt-engineering-for-images-part-2/), and [Part 3](/prompt-engineering/image-generation/prompt-engineering-for-images-part-3/), we went from diffusion fundamentals and the Six-Component Framework all the way to multi-turn `thoughtSignature` editing, dimensioned 2D CAD floorplans, and blind 2D-to-3D store projections across eight Google and non-Google models—including the newly launched **`gemini-nano-banana-3`**.
 
-So where is image generation headed next? In enterprise engineering and applied AI, the frontier is no longer about writing a clever one-off prompt—it is about **composing multiple visual references, automating visual quality assurance inside agent loops, proving cryptographic provenance, grounding images in live data, and turning 2D renders into interactive 3D world models**.
+So where is image generation headed next? In enterprise engineering and applied AI, the real work has shifted to **composing multiple visual references, automating visual quality assurance inside agent loops, proving cryptographic provenance, grounding images in live data, and turning 2D renders into interactive 3D world models**.
 
 Let's walk through the five most exciting shifts already landing in production—with concrete examples.
 
@@ -78,13 +80,15 @@ Below, we pass **two completely separate images from Part 3** into both `gemini-
 
 Notice how both models preserve the polished concrete floor, dark magazine rack, and warm track lighting from Reference 1 while wrapping Reference 2 onto physical printed media with realistic paper sheen and perspective—without training a single weight. On **`gemini-nano-banana-3`**, the poster artwork carries over the exact six-step layout and typography cleanly into the store's aisle perspective alongside the 6-door cooler in the background.
 
+> **Tip — Grounding the Same Person Across Multiple Photos:** Multi-reference conditioning is especially powerful when you need **identity consistency**—for example, generating the exact same person across a storyboard, ad campaign, or product shoot. Earlier text-to-image models generated a brand-new face on every prompt even when you reused the exact same text description; by passing a reference portrait alongside your scene or wardrobe prompt, newer models anchor on that same person's likeness across every photo without requiring a custom LoRA.
+
 ---
 
 ## 2. Agentic Visual QA Loops (`Generate → Critique → Re-Anchor`)
 
 In Part 3, *we* acted as the human auditor—counting cooler doors (6 vs. 7), spotting misspelled CAD labels (`DRINIRS COUNTER`), and catching duplicated callout bubbles in Exercise 3. In production pipelines, you should **automate that audit inside an agent loop** (for example, using the Google Agent Development Kit, **ADK**).
 
-Instead of accepting the first image returned by a model, an agentic visual pipeline pairs an **Image Generator** with a **Vision-Language Critic** (`gemini-4-neon`) that scores the rendered pixels against a deterministic JSON checklist:
+Instead of accepting the first image returned by a model, an agentic visual pipeline pairs an **Image Generator** with a **Vision-Language Critic** (`gemini-3.1-pro-preview`) that scores the rendered pixels against a deterministic JSON checklist:
 
 ```python
 # Conceptual Agentic Visual QA Loop (Generate -> Vision Critique -> Re-Anchor)
@@ -226,5 +230,6 @@ Prompt engineering for images has evolved from guessing magic diffusion tags int
 2. **Master positive construction, exclusion, and hierarchy** ([Part 2](/prompt-engineering/image-generation/prompt-engineering-for-images-part-2/))—write clear narrative prose and benchmark across models empirically.
 3. **Control state and geometry** ([Part 3](/prompt-engineering/image-generation/prompt-engineering-for-images-part-3/))—use `thoughtSignature`, Re-Anchoring, and 2D sketches/floorplans when layout precision matters.
 4. **Build pipelines, not one-off prompts** *(this post)*—combine multi-reference conditioning, agentic visual QA, SynthID provenance, live search grounding, and multi-view Real2Sim projection.
+5. **Audit defaults and fairness** ([Part 5](/prompt-engineering/image-generation/prompt-engineering-for-images-inclusivity/))—test minimal prompts across both native multimodal Transformers and open-weight diffusion models to expose blind spots before shipping.
 
-In the next post on this blog, we take that Real2Sim and World Model bridge straight into the physical world—exploring **Physical AI in real-world airport operations**.
+In [Part 5](/prompt-engineering/image-generation/prompt-engineering-for-images-inclusivity/), we put all of these models to an empirical **inclusivity and fairness stress-test**—before taking the Real2Sim and World Model bridge straight into the physical world in our upcoming post on **Physical AI in real-world airport operations**.

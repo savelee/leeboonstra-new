@@ -24,12 +24,13 @@ How Diffusion Models and native multimodal Transformers turn text embeddings int
 > - [Part 2: Positive Construction, Negative Prompts, and Prompt Weights](/prompt-engineering/image-generation/prompt-engineering-for-images-part-2/)
 > - [Part 3: Multi-Turn Refinement, Image-to-Image Re-Anchoring, and Best Practices](/prompt-engineering/image-generation/prompt-engineering-for-images-part-3/)
 > - [Part 4: What's Next — Multi-Reference Conditioning, Agentic Visual QA, SynthID, and Real2Sim World Models](/prompt-engineering/image-generation/prompt-engineering-for-images-part-4/)
+> - [Part 5: Testing Inclusivity, Defaults, and Blind Spots Across 9 Image Models](/prompt-engineering/image-generation/prompt-engineering-for-images-inclusivity/)
 
 ---
 
 ## Preface
 
-This three-part series is a direct continuation of the conversation started by the *Prompt Engineering Guide*. That guide, which offered accessible expert insights and best practices for leveraging Gemini within Vertex AI, achieved viral status shortly after its revised release:
+This five-part series is a direct continuation of the conversation started by the *Prompt Engineering Guide*. That guide, which offered accessible expert insights and best practices for using Gemini in Vertex AI, achieved viral status shortly after its revised release:
 
 - **Viral Downloads and Reach:** Over 400k unique downloads on Kaggle, with the second release accumulating 360k unique views and over 550k total views in the first two weeks alone.
 - **Industry Influence:** Its comprehensive nature and timely release spurred an immediate response from major industry competitors, with both OpenAI and Anthropic releasing similar guides within two weeks.
@@ -46,13 +47,13 @@ In **Prompt Engineering for Images**, we apply those exact principles to the vis
 
 ## Introduction
 
-Image generation is where human language meets the machine canvas, and it is one of the fastest-evolving spaces in AI. This series analyzes text-to-image prompting techniques, focusing on Google's image models: the Gemini Image models available in Vertex AI Model Garden and the consumer-facing Gemini App image models widely known as **Nano Banana**. All of these models are built from the ground up as natively multimodal—meaning they simultaneously process and understand text and visual data—which is crucial for translating written instructions into precise visual output.
+Image generation turns plain language into pixels—and it is moving fast. This series analyzes text-to-image prompting techniques, focusing on Google's image models: the Gemini Image models available in Vertex AI Model Garden and the consumer-facing Gemini App image models widely known as **Nano Banana**. All of these models are built from the ground up as natively multimodal—meaning they simultaneously process and understand text and visual data—which is crucial for translating written instructions into precise visual output.
 
 The style and realism of the final image vary significantly depending on the specific model implementation. Google's dedicated diffusion architecture is **Imagen** (a latent diffusion model developed by Google DeepMind and Research). By contrast, **Gemini Image** (including **Nano Banana** in the Gemini App and **`gemini-3-pro-image`**, **`gemini-3.1-flash-image`**, **`gemini-nano-banana-2.1`**, and **`gemini-nano-banana-3`** in Vertex AI) generates images natively inside a **unified multimodal Transformer** via `generateContent`—not by handing off prompts to a separate U-Net. Crucially, the Gemini Image models in Vertex AI and newer generations can behave quite differently even on identical prompts.
 
 For example, **Gemini 2.5 Flash Image** yields a more stylized, illustration-leaning aesthetic, whereas **Gemini 3 Pro Image**, **`gemini-nano-banana-2.1`**, and **`gemini-nano-banana-3`** produce far higher realism and tighter prompt adherence. Understanding *why* this divergence occurs—even with identical prompts—is central to mastering text-to-image prompting.
 
-> **Important Note — Models Differ Across Vendors, and Prompts Are Tied to Models:** Image generation models vary widely across companies and architectures—from latent diffusion U-Nets (such as Stable Diffusion XL and Imagen) and flow-matching Diffusion Transformers (such as Qwen-Image and NVIDIA Cosmos 3) to native multimodal Transformers with interleaved visual thinking (Gemini Image). Always pick the model that best fits your specific task (photorealism, legible typography, multi-turn editing, 2D-to-3D spatial reasoning, or self-hosted deployment). Throughout Parts 2 and 3, I intentionally run the **exact same prompt** across Google and non-Google models so you can directly see how each model responds—but keep in mind that **prompts are tightly coupled to the model you target**. What works well for one model does not necessarily work for another, and in production you should tailor your prompt style (narrative prose vs. tag lists, positive phrasing vs. negative prompts, or native multimodal edits vs. ControlNet adapters) to the specific model you choose.
+> **Important Note — Models Differ Across Vendors, and Prompts Are Tied to Models:** Image generation models vary widely across companies and architectures—from latent diffusion U-Nets (such as Stable Diffusion XL and Google's earlier Imagen architecture) and flow-matching Diffusion Transformers / Mixture-of-Transformers (such as FLUX.1, Qwen-Image-2512, and NVIDIA Cosmos 3) to native multimodal Transformers with interleaved visual thinking (Gemini Image). Always pick the model that best fits your specific task (photorealism, legible typography, multi-turn editing, 2D-to-3D spatial reasoning, or self-hosted deployment). Throughout Parts 2, 3, and 5, I intentionally run the **exact same prompt** across Google and non-Google models so you can directly see how each model responds—but keep in mind that **prompts are tightly coupled to the model you target**. What works well for one model does not necessarily work for another, and in production you should tailor your prompt style (narrative prose vs. tag lists, positive phrasing vs. negative prompts, or native multimodal edits vs. ControlNet adapters) to the specific model you choose.
 
 Before diving into prompting techniques, let's look under the hood at the technology that turns text into pixels: the Diffusion Model.
 
@@ -62,7 +63,7 @@ Before diving into prompting techniques, let's look under the hood at the techno
 
 At its heart, modern image generation relies on a **Diffusion Model**. Think of a Diffusion Model as a sculptor working with a block of unformed clay. It starts with a canvas of random noise (the raw clay) and iteratively removes that noise (sculpts the clay) guided by your prompt until a coherent image emerges.
 
-The denoising process is not about throwing away dots; it is about transformation. Every pixel on the canvas remains present throughout the process, much like individual colored dots on an old television screen. The model learns to find the correct color and intensity for every dot, systematically moving them from static chaos to a recognizable picture, guided at every step by the embedding of your text prompt.
+Denoising transforms every pixel on the canvas rather than discarding them. Every pixel remains present throughout the process, much like individual colored dots on an old television screen. The model learns to find the correct color and intensity for every dot, systematically moving them from static chaos to a recognizable picture, guided at every step by the embedding of your text prompt.
 
 Technically, a Diffusion Model is a deep generative model trained to progressively denoise data. It learns to reverse a process of diffusion—undoing the gradual addition of noise until only the pure visual concept remains. The entire lifecycle breaks down into forward diffusion, reverse diffusion (training), and inference.
 

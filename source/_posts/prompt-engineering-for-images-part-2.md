@@ -12,7 +12,7 @@ categories:
   - Prompt Engineering
   - Image Generation
 featured: featured-prompt-images-part-2
-date: 2026-12-19 10:00:00
+date: 2026-12-21 10:00:00
 ---
 
 Master the Six-Component Framework, Positive Construction, Negative Prompting, In-Prompt Subject Removal, and Prompt Weighting—comparing Dec 2025 baselines side by side with `gemini-3.1-flash-image`, `gemini-nano-banana-2.1`, `gemini-3-pro-image`, and `gemini-nano-banana-3` on Vertex AI.
@@ -47,6 +47,7 @@ blockquote p:last-child {
 > - **Part 2: Positive Construction, Negative Prompts, and Prompt Weights** *(this post)*
 > - [Part 3: Multi-Turn Refinement, Image-to-Image Re-Anchoring, and Best Practices](/prompt-engineering/image-generation/prompt-engineering-for-images-part-3/)
 > - [Part 4: What's Next — Multi-Reference Conditioning, Agentic Visual QA, SynthID, and Real2Sim World Models](/prompt-engineering/image-generation/prompt-engineering-for-images-part-4/)
+> - [Part 5: Testing Inclusivity, Defaults, and Blind Spots Across 9 Image Models](/prompt-engineering/image-generation/prompt-engineering-for-images-inclusivity/)
 
 ---
 
