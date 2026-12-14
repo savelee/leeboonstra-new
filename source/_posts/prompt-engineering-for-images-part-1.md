@@ -11,7 +11,7 @@ tags:
 categories:
   - Prompt Engineering
   - Image Generation
-featured: featured-prompt-images-part-1
+featured: featured-prompt-images-part-1-v2
 date: 2026-12-14 10:00:00
 ---
 
