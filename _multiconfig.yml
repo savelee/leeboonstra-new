@@ -1,0 +1,165 @@
+title: Lee Boonstra | Staff AI Software Engineer (Amsterdam / Remote)
+subtitle: >-
+  Hi my name is Lee. I'm a Staff AI software engineer, tech lead, writer,
+  innovator, and keynote speaker based in the Amsterdam area (working
+  remote).</span><br> <span>I create fixes & I fix headaches... Welcome to my
+  dev blog.
+description: >-
+  Lee Boonstra — Staff AI Software Engineer & Tech Lead (Amsterdam / Remote) at
+  Google's Office of the CTO. Agentic AI, Physical AI, GraphRAG, LLMs, and
+  Prompt Engineering whitepaper author.
+keywords: >-
+  Staff AI Software Engineer, Staff Engineer Amsterdam, AI Engineer Amsterdam,
+  Remote Staff AI Engineer, Applied AI Engineer, Generative AI Architect,
+  Physical AI, Real2Sim, Multi-Agent Systems, GraphRAG, Spanner GQL, Gemini,
+  Gemma, Claude, OpenAI, Mistral, Meta Llama, PyTorch, vLLM, Vertex AI, MLOps,
+  Prompt Engineering, Spec-Driven Development, Google OCTO, O'Reilly Author,
+  Apress Author, Keynote Speaker, Conversational AI, Speech AI, Dialogflow CX
+author: Lee Boonstra
+language: en
+timezone: Europe/Amsterdam
+favicon: /favicon.png
+nav:
+  Home: /
+  Bio: about/
+  Built: built/
+  Speaking: speaking/
+  Writing: writing/
+  Videos: videos/
+rss: /atom.xml
+url: https://www.leeboonstra.dev
+root: /
+permalink: ':category/:title/'
+permalink_defaults: null
+pretty_urls:
+  trailing_index: false
+  trailing_html: false
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: ':lang'
+skip_render: null
+sitemap:
+  path: sitemap.xml
+  rel: true
+  template: sitemap_template.xml
+  tags: false
+  categories: false
+archive_type: monthly
+show_count: true
+rename_case: lower
+new_post_name: ':title.md'
+default_layout: post
+titlecase: true
+external_link:
+  enable: true
+  field: site
+  exclude: ''
+filename_case: 1
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+prism_plugin:
+  mode: realtime
+  theme: atom-dark
+  line_number: true
+  no_assets: false
+highlight:
+  enable: true
+  line_number: false
+  auto_detect: false
+images:
+  enable: false
+per_page: 5
+pagination_dir: page
+index_generator:
+  path: ''
+  per_page: 5
+  order_by: '-date'
+  pagination_dir: page
+hide_posts:
+  filter: hidden
+  public_generators:
+    - category
+    - sitemap
+    - feed
+    - tag
+    - paginator
+  noindex: false
+google_analytics: G-BBBHKHEDYB
+feed:
+  type: atom
+  path: atom.xml
+  limit: 20
+  hub: null
+  content: null
+  content_limit: 140
+  content_limit_delim: ' '
+  order_by: '-date'
+  autodiscovery: true
+default_category: Chatbots
+category_map: null
+tag_map: null
+meta_generator: true
+date_format: YYYY-MM-DD
+time_format: HH:mm:ss
+updated_option: false
+include: null
+exclude: null
+ignore: null
+theme: leeboonstra
+deploy:
+  type: ''
+uglify:
+  mangle: true
+  output: null
+  compress: true
+  es6: false
+html_prettify:
+  enable: true
+  exclude:
+    - '*/**/test'
+  options:
+    indent_size: 1
+    indent_char: ' '
+    max_preserve_newlines: '-1'
+    preserve_newlines: false
+    keep_array_indentation: true
+    break_chained_methods: false
+    indent_scripts: normal
+    brace_style: expand
+    space_before_conditional: true
+    unescape_strings: false
+    jslint_happy: true
+    end_with_newline: true
+    wrap_line_length: '0'
+    indent_inner_html: false
+    comma_first: false
+    e4x: false
+    indent_empty_lines: false
+webpconfig:
+  quality: 80
+  height: 0
+  width: 0
+related_posts:
+  enabled: true
+  filter_threshold: 0.2
+  related_count: 5
+  weight:
+    title: 0.9
+    description: 0.8
+    keywords: 0.6
+    tags: 0.6
+    categories: 1
+    text: 0.5
+  stemmers:
+    - en
+  reserved:
+    - console.dialogflow.com
+    - console.cloud.google.com
+    - google.com
+    - leeboonstra.dev
