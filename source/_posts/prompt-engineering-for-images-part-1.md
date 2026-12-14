@@ -17,8 +17,6 @@ date: 2026-12-14 10:00:00
 
 How Diffusion Models and native multimodal Transformers turn text embeddings into pixels, what Nano Banana and Vertex AI controls actually do, and why newer models with interleaved visual thinking made such a dramatic leap.
 
-<!--more-->
-
 > **Series Navigation:**
 > - **Part 1: Foundations, Diffusion Models, and Vertex AI Controls** *(this post)*
 > - [Part 2: Positive Construction, Negative Prompts, and Prompt Weights](/prompt-engineering/image-generation/prompt-engineering-for-images-part-2/)
@@ -44,6 +42,8 @@ Core prompt engineering concepts that emerged from that work included giving the
 In **Prompt Engineering for Images**, we apply those exact principles to the visual domain of text-to-image generation. Across these posts, we analyze the underlying Diffusion Model architecture, walk through the controls available in Vertex AI, and demonstrate concrete prompting techniques—comparing untouched Dec 2025 originals side by side with newer Vertex AI Gemini image models (`gemini-3.1-flash-image`, `gemini-nano-banana-2.1`, `gemini-3-pro-image`, and the newly released **`gemini-nano-banana-3`**) as well as self-hosted non-Google open-weight models (`Stable Diffusion XL`, `Qwen-Image-2512`, and `NVIDIA Cosmos 3`) on the exact same prompts.
 
 ---
+
+<!--more-->
 
 ## Introduction
 
