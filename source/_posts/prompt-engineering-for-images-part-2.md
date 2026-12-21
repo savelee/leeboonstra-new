@@ -17,8 +17,6 @@ date: 2026-12-21 10:00:00
 
 Master the Six-Component Framework, Positive Construction, Negative Prompting, In-Prompt Subject Removal, and Prompt Weighting—comparing Dec 2025 baselines side by side with `gemini-3.1-flash-image`, `gemini-nano-banana-2.1`, `gemini-3-pro-image`, and `gemini-nano-banana-3` on Vertex AI.
 
-<!--more-->
-
 <style>
 table { width: 100%; table-layout: auto; }
 table th:first-child,
@@ -56,6 +54,8 @@ blockquote p:last-child {
 In [Part 1](/prompt-engineering/image-generation/prompt-engineering-for-images-part-1/), we looked under the hood at Diffusion Models and saw that an image model's output is directly proportional to the quality of the **Text Embedding** produced from your prompt.
 
 While text LLMs benefit from structured, conversational prompts with Markdown headers, roles, and constraints, **an image model is best guided by clear, descriptive visual language**. Legacy diffusion models (like older Stable Diffusion pipelines) relied on comma-separated keyword tags, whereas **native multimodal Gemini image models perform significantly better with descriptive narrative paragraphs and full sentences**—as recommended in Google's official Gemini image prompting guidelines. Markdown headers (`#`, `##`) are unnecessary for image prompts. Instead, we use the **Six-Component Framework**—**Subject, Action, Environment, Style, Composition, and Lighting**—woven into natural language. Without conditioning, generative models are chaos engines; conditioning is the process of restricting that chaos.
+
+<!--more-->
 
 Below, every prompt example displays the **Google / Gemini 5-model progression** followed by a **Non-Google open-weight reference block** (self-hosted on GPU) so you can compare how different vendors and architectures handle identical prompts:
 1. **Dec 2025 (Original)** — untouched original from the 2025 guide (Gemini App / Nano Banana / Gemini 3 Pro Image)

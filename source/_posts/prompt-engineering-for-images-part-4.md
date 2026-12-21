@@ -59,6 +59,8 @@ So where is image generation headed next? In enterprise engineering and applied 
 
 Let's walk through the five most exciting shifts already landing in production—with concrete examples.
 
+<!--more-->
+
 ---
 
 ## 1. Multi-Reference Conditioning (Zero-LoRA Brand & Product Consistency)

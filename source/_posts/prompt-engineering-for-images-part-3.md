@@ -17,8 +17,6 @@ date: 2026-12-28 10:00:00
 
 Solve spatial reasoning, counting, and direction across multi-turn edits using Full Context Reset, Iterative Re-Anchoring, Image-to-Image sketches, 2D CAD floorplans, and technical architecture diagrams.
 
-<!--more-->
-
 <style>
 table { width: 100%; table-layout: auto; }
 table th:first-child,
@@ -88,6 +86,8 @@ blockquote p:last-child {
 ## Multi-Turn Conditioning: Iterative Refinement
 
 Sometimes you want to have a back-and-forth conversation with the image model—generate a first draft, inspect it, and ask for targeted adjustments (e.g., *"Keep the tiger, but change the grass to green and add rain"*). This workflow is **Multi-Turn Conditioning** (Iterative Refinement).
+
+<!--more-->
 
 ### The Challenge of Iterative Refinement
 

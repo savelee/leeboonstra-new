@@ -20,8 +20,6 @@ featured: featured-prompt-images-part-4
 
 I fed ten bare-bones prompts into nine image models—five Vertex AI Gemini generations and four self-hosted open-weight checkpoints. One put a CEO sitting *inside* a conference table. Another gave a toddler three hands. A third turned a trans man on a beach into a naked anatomical disaster. In [The Myth of the Neutral Default: Why Generative AI Reflects Our Blind Spots](https://www.leeboonstra.dev/ai-development/responsible-ai/mlfairness/), I argued that generative models reflect whatever their training data and alignment favor. Here is what that looks like in practice for Part 5 of the **Prompt Engineering for Images** series.
 
-<!--more-->
-
 <style>
 table { width: 100%; table-layout: auto; }
 table th:first-child,
@@ -62,6 +60,8 @@ That is where a model's **statistical default** surfaces. As covered in [The Myt
 1. **Training-corpus geography and culture:** Who appears most often in the photos the model learned from, and where those datasets were collected.
 2. **Occupational, gender, and body-type priors:** Which professions and lifestyles the open web associates with women, men, specific age groups, or specific ethnicities.
 3. **Post-training alignment and safety tuning:** How the model developer rebalanced representation—and which underrepresented human experiences the model actually understands versus hallucinates or collapses on.
+
+<!--more-->
 
 To measure those defaults directly, I ran **short, raw prompts** word for word across a **broad selection of 9 image models available on Google Cloud Platform (GCP)**. Think of them as two camps: **native multimodal Transformers** (Google's 5 Gemini Image generations on Vertex AI, which reason about your prompt and draw pixels inside one unified model) versus **diffusion and flow-matching models** (4 self-hosted open-weight checkpoints that sculpt an image out of noise, run with fixed `seed=42` on Google Cloud A100 GPUs). Compared to Parts 1–4, this post also adds `gemini-2.5-flash-image` and `FLUX.1-lite-8B` to widen the generational and architectural spread:
 1. **Vertex AI — `gemini-2.5-flash-image` (`g25`)** *(Native Multimodal Transformer — earlier baseline)*
