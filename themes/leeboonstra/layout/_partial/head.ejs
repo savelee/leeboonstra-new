@@ -722,7 +722,10 @@
 
   <link rel="manifest" href="/manifest.json">  
   
-  <% if (is_tag() || is_category() || is_archive()) { %>
+  <% if (page.noindex) { %>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <% } else if (is_tag() || is_category() || is_archive()) { %>
   <meta name="robots" content="noindex, follow">
   <% } else { %>
   <meta name="robots" content="all">
