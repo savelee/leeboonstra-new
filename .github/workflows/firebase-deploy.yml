@@ -45,7 +45,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
 
       - name: Install Dependencies
@@ -66,3 +66,4 @@ jobs:
           firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_LEEBOONSTRA_DEV_7D578 }}'
           channelId: live
           projectId: leeboonstra-dev-7d578
+          firebaseToolsVersion: '16.0.1'
